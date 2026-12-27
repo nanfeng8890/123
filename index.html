@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>致 曼 · 小狗亲密关系依恋测试</title>
+  <meta name="description" content="一份结合心理学权威 ECR 36 题量表与双人答案揭晓的小狗专属依恋测试" />
+  <style>
+    :root {
+      --bg: #FFFBF4;
+      --bg-warm: #FFF3E2;
+      --card: #FFFFFF;
+      --card-soft: #FFFDF9;
+      --text: #3B2F2A;
+      --text-sub: #7A675D;
+      --text-mute: #A89488;
+      --primary: #D97A46;
+      --primary-deep: #BD5F2E;
+      --primary-light: #FCE8D5;
+      --accent-amber: #F0B46C;
+      --sage: #5E9472;
+      --sage-bg: #EEF7F1;
+      --coral: #D96B6B;
+      --coral-bg: #FDF0F0;
+      --slate: #5D7E96;
+      --slate-bg: #EEF4F8;
+      --plum: #8E6FA8;
+      --plum-bg: #F5F0FA;
+      --border: rgba(182, 134, 96, 0.18);
+      --shadow: 0 12px 32px rgba(138, 86, 48, 0.09);
+      --shadow-soft: 0 6px 18px rgba(138, 86, 48, 0.06);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Warm dreamy background blobs */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(252, 224, 190, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(246, 206, 184, 0.42) 0%, transparent 42%),
+        radial-gradient(circle at 80% 85%, rgba(226, 239, 226, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(242, 228, 245, 0.35) 0%, transparent 40%),
+        var(--bg);
+    }
+
+    .paw-float {
+      position: absolute;
+      opacity: 0.06;
+      font-size: 28px;
+      user-select: none;
+      animation: floatSlow 11s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-14px) rotate(6deg); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header brand bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 14px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bgm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 2px 8px rgba(138, 86, 48, 0.05);
+      backdrop-filter: blur(8px);
+      font-family: inherit;
+    }
+
+    .bgm-pill.playing {
+      background: #FFF4E6;
+      border-color: rgba(217, 122, 70, 0.42);
+      color: var(--primary-deep);
+    }
+
+    .bgm-pill:hover {
+      border-color: var(--primary);
+    }
+
+    .bgm-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      width: 11px;
+    }
+
+    .bgm-bars i {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: height 0.2s ease;
+    }
+
+    .bgm-pill.playing .bgm-bars i:nth-child(1) { animation: bgmEq 0.9s ease-in-out infinite; }
+    .bgm-pill.playing .bgm-bars i:nth-child(2) { animation: bgmEq 0.7s ease-in-out 0.2s infinite; }
+    .bgm-pill.playing .bgm-bars i:nth-child(3) { animation: bgmEq 1.05s ease-in-out 0.35s infinite; }
+
+    @keyframes bgmEq {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary-deep);
+      box-shadow: 0 2px 8px rgba(138, 86, 48, 0.05);
+      backdrop-filter: blur(8px);
+    }
+
+    .top-action-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .top-action-btn:hover {
+      background: #fff;
+      color: var(--primary-deep);
+      border-color: var(--primary);
+    }
+
+    /* Cards & Views */
+    .view {
+      display: none;
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-soft {
+      background: var(--card-soft);
+      border: 1px dashed rgba(217, 122, 70, 0.32);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .hero-dog-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 12px;
+      position: relative;
+    }
+
+    .dog-svg-hero {
+      width: 156px;
+      height: 142px;
+      filter: drop-shadow(0 8px 16px rgba(190, 120, 70, 0.14));
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dog-svg-hero:active {
+      transform: scale(0.95) rotate(-2deg);
+    }
+
+    .dog-ear-l {
+      transform-origin: 48px 54px;
+      animation: earWiggleL 4s ease-in-out infinite;
+    }
+    .dog-ear-r {
+      transform-origin: 112px 54px;
+      animation: earWiggleR 4s ease-in-out infinite;
+    }
+    .dog-tail {
+      transform-origin: 122px 105px;
+      animation: tailWag 1.15s ease-in-out infinite;
+    }
+
+    @keyframes earWiggleL {
+      0%, 88%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(-8deg); }
+      96% { transform: rotate(3deg); }
+    }
+    @keyframes earWiggleR {
+      0%, 86%, 100% { transform: rotate(0deg); }
+      91% { transform: rotate(8deg); }
+      95% { transform: rotate(-3deg); }
+    }
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(16deg); }
+    }
+
+    .hero-title {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0 8px;
+      letter-spacing: 0.5px;
+      line-height: 1.35;
+    }
+
+    .hero-subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-sub);
+      margin: 0 0 18px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .mini-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--bg-warm);
+      color: var(--primary-deep);
+      font-weight: 500;
+    }
+
+    .note-letter {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FFF6EA 100%);
+      border: 1px solid rgba(217, 122, 70, 0.22);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+      position: relative;
+    }
+
+    .note-letter::before {
+      content: "“";
+      position: absolute;
+      top: 4px;
+      left: 12px;
+      font-family: Georgia, serif;
+      font-size: 38px;
+      color: rgba(217, 122, 70, 0.22);
+      line-height: 1;
+    }
+
+    .note-letter p {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 14.5px;
+      color: #4A3931;
+      white-space: pre-wrap;
+    }
+
+    .note-sign {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--primary-deep);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 15.5px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.975);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #E2854F 0%, #CC6A35 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(204, 106, 53, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 24px rgba(204, 106, 53, 0.36);
+    }
+
+    .btn-secondary {
+      background: #FFF6EB;
+      color: var(--primary-deep);
+      border: 1px solid rgba(217, 122, 70, 0.28);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      font-size: 13.5px;
+    }
+
+    .btn-sage {
+      background: linear-gradient(135deg, #6EA482 0%, #528766 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(82, 135, 102, 0.24);
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Form fields for initiator */
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-mute);
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      border: 1.5px solid rgba(182, 134, 96, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--text);
+      background: #FFFDFB;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .text-input:focus, .text-area:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(217, 122, 70, 0.12);
+      background: #fff;
+    }
+
+    .text-area {
+      resize: vertical;
+      min-height: 74px;
+      line-height: 1.55;
+    }
+
+    .steps-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .step-item {
+      background: #FFF9F0;
+      border: 1px solid rgba(217, 122, 70, 0.16);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-deep);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .step-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.35;
+    }
+
+    /* Quiz Progress & Running Dog */
+    .quiz-header {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+    }
+
+    .stage-pill {
+      background: var(--primary-light);
+      color: var(--primary-deep);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .track-wrap {
+      position: relative;
+      height: 10px;
+      background: #F4E8DA;
+      border-radius: 999px;
+      margin: 6px 8px 4px;
+    }
+
+    .track-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F3B36C 0%, #D97A46 100%);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .track-milestone {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFBF4;
+      border: 2px solid #E2C6AE;
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .track-milestone.passed {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .runner-dog {
+      position: absolute;
+      top: -28px;
+      left: 0%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 30px;
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      z-index: 3;
+      filter: drop-shadow(0 3px 5px rgba(150, 90, 45, 0.2));
+    }
+
+    .runner-dog.hop {
+      animation: dogHop 0.42s ease;
+    }
+
+    @keyframes dogHop {
+      0% { transform: translateX(-50%) translateY(0) scale(1); }
+      45% { transform: translateX(-50%) translateY(-10px) scale(1.12); }
+      100% { transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    .dog-bubble {
+      position: absolute;
+      top: -62px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #3B2F2A;
+      color: #FFFBF4;
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 10;
+    }
+
+    .dog-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Question Card */
+    .q-card {
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .q-num-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .q-index {
+      font-size: 12.5px;
+      color: var(--text-mute);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .q-saved-tip {
+      font-size: 11.5px;
+      color: var(--sage);
+      background: var(--sage-bg);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.55;
+      margin: 6px 0 28px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .scale-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .scale-btn-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scale-circle {
+      border-radius: 50%;
+      border: 2px solid #DFC9B6;
+      background: #FFFDFB;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      padding: 0;
+    }
+
+    /* Symmetric visual sizing like clinical Likert UI */
+    .scale-circle.s1, .scale-circle.s7 { width: 44px; height: 44px; }
+    .scale-circle.s2, .scale-circle.s6 { width: 39px; height: 39px; }
+    .scale-circle.s3, .scale-circle.s5 { width: 35px; height: 35px; }
+    .scale-circle.s4 { width: 32px; height: 32px; border-color: #D9CEC4; }
+
+    .scale-circle.s1, .scale-circle.s2, .scale-circle.s3 {
+      border-color: rgba(93, 126, 150, 0.45);
+    }
+    .scale-circle.s5, .scale-circle.s6, .scale-circle.s7 {
+      border-color: rgba(217, 122, 70, 0.5);
+    }
+
+    .scale-circle:hover {
+      transform: scale(1.08);
+    }
+
+    .scale-circle.selected {
+      transform: scale(1.12);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(180, 110, 65, 0.28);
+    }
+
+    .scale-circle.s1.selected, .scale-circle.s2.selected, .scale-circle.s3.selected {
+      background: var(--slate);
+      border-color: var(--slate);
+    }
+    .scale-circle.s4.selected {
+      background: #9B8B80;
+      border-color: #9B8B80;
+    }
+    .scale-circle.s5.selected, .scale-circle.s6.selected, .scale-circle.s7.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .scale-sub {
+      font-size: 10.5px;
+      color: var(--text-mute);
+      text-align: center;
+      height: 15px;
+    }
+
+    .q-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(182, 134, 96, 0.14);
+    }
+
+    .nav-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-link-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-link-btn:not(:disabled):hover {
+      background: var(--bg-warm);
+      color: var(--primary-deep);
+    }
+
+    /* Milestone Modal (ENFP anti-procrastination encouragement) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 47, 42, 0.42);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: #FFFDF9;
+      border-radius: 26px;
+      max-width: 390px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(59, 47, 42, 0.22);
+      border: 1px solid var(--border);
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.9) translateY(12px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-box h3 {
+      margin: 8px 0 8px;
+      font-size: 19px;
+      font-family: var(--font-serif);
+      color: var(--text);
+    }
+
+    .modal-box p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    /* Result Styles */
+    .type-banner {
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .type-banner.secure { background: linear-gradient(135deg, #EFF8F2 0%, #E2F2E7 100%); border: 1px solid rgba(94, 148, 114, 0.25); }
+    .type-banner.preoccupied { background: linear-gradient(135deg, #FEF2F0 0%, #FBE4DF 100%); border: 1px solid rgba(217, 107, 107, 0.25); }
+    .type-banner.dismissing { background: linear-gradient(135deg, #EFF5F9 0%, #E1ECF4 100%); border: 1px solid rgba(93, 126, 150, 0.25); }
+    .type-banner.fearful { background: linear-gradient(135deg, #F6F1FA 0%, #EBE1F4 100%); border: 1px solid rgba(142, 111, 168, 0.25); }
+
+    .type-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .type-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      margin: 6px 0 4px;
+    }
+
+    .type-dog-alias {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      margin-bottom: 10px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .score-box {
+      background: #FFFBF6;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .score-box-label {
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .score-val {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 3px 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-val small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-mute);
+    }
+
+    .mini-bar {
+      height: 6px;
+      background: #EFE3D6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .section-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 18px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .desc-p {
+      font-size: 14px;
+      color: #4F3F37;
+      margin: 0 0 10px;
+      line-height: 1.72;
+    }
+
+    .enfp-box {
+      background: linear-gradient(135deg, #FFF8EC 0%, #FEF1DC 100%);
+      border: 1px solid rgba(232, 160, 82, 0.35);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .enfp-box-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #A85B1C;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Envelope Reveal Card */
+    .envelope-card {
+      background: linear-gradient(145deg, #FFF7EC 0%, #FCE9D4 100%);
+      border: 1.5px solid rgba(217, 122, 70, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(190, 110, 60, 0.16);
+    }
+
+    .wax-seal {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #E67E66, #BC4B37);
+      color: #FFF8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(188, 75, 55, 0.32), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+      animation: pulseSeal 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* 2D Quadrant Chart */
+    .chart-wrap {
+      background: #FFFDFB;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 10px 8px;
+      margin: 12px 0;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Comparison Lists */
+    .cmp-item {
+      background: #FFFBF6;
+      border: 1px solid rgba(182, 134, 96, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+    }
+
+    .cmp-q {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .cmp-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+
+    .cmp-bar-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cmp-track {
+      height: 7px;
+      background: #F0E4D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cmp-fill-man { height: 100%; background: var(--primary); border-radius: 999px; }
+    .cmp-fill-sender { height: 100%; background: var(--sage); border-radius: 999px; }
+
+    .accordion-btn {
+      width: 100%;
+      background: #FFF8EF;
+      border: 1px solid rgba(217, 122, 70, 0.24);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary-deep);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .all-compare-list {
+      display: none;
+      margin-top: 10px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .all-compare-list.open {
+      display: block;
+    }
+
+    /* Share Link Box */
+    .link-box {
+      background: #FFF8EE;
+      border: 1px solid rgba(217, 122, 70, 0.28);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--text-sub);
+      word-break: break-all;
+      max-height: 82px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin: 10px 0 12px;
+    }
+
+    .warn-banner {
+      background: #FFF3D6;
+      border: 1px solid #EBC67A;
+      color: #7D5310;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    /* Poster Preview Modal */
+    .poster-img {
+      max-width: 100%;
+      max-height: 58vh;
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(59, 47, 42, 0.16);
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(59, 47, 42, 0.92);
+      color: #FFFBF4;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 100;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-mute);
+      margin-top: auto;
+      padding-top: 16px;
+      line-height: 1.6;
+    }
+
+    .pair-guide-box {
+      background: #FFFDF9;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin: 12px 0;
+    }
+
+    .pair-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--plum-bg);
+      color: var(--plum);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pair-sub-item {
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      color: #4D3D35;
+    }
+
+    .pair-sub-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .pair-sub-item strong {
+      color: var(--primary-deep);
+    }
+
+    @media (max-width: 390px) {
+      .scale-circle.s1, .scale-circle.s7 { width: 39px; height: 39px; }
+      .scale-circle.s2, .scale-circle.s6 { width: 35px; height: 35px; }
+      .scale-circle.s3, .scale-circle.s5 { width: 32px; height: 32px; }
+      .scale-circle.s4 { width: 29px; height: 29px; }
+      .q-text { font-size: 17.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="paw-float" style="top: 8%; left: 7%;">🐾</div>
+    <div class="paw-float" style="top: 24%; right: 8%; animation-delay: -3s;">🐾</div>
+    <div class="paw-float" style="bottom: 18%; left: 10%; animation-delay: -6s;">🐾</div>
+    <div class="paw-float" style="bottom: 10%; right: 12%; animation-delay: -8s;">🐾</div>
+  </div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-pill" id="brandPill">
+        <span>🐶</span>
+        <span id="brandText">致 曼 · 专属小狗依恋测试</span>
+      </div>
+      <div class="top-bar-right">
+        <button class="bgm-pill" id="bgmToggleBtn" type="button" aria-label="背景音乐开关" title="点击开启或关闭背景音乐 Adele's Dream">
+          <span class="bgm-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="bgmLabel">Adele's Dream</span>
+        </button>
+        <button class="top-action-btn" id="topResetBtn" style="display:none;">重新开始</button>
+      </div>
+    </header>
+
+    <!-- Background Music: Adele's Dream (place adeles-dream.mp3 in same folder) -->
+    <audio id="bgmAudio" loop preload="auto" playsinline webkit-playsinline>
+      <source src="./adeles-dream.mp3" type="audio/mpeg" />
+      <source src="./adeles-dream.m4a" type="audio/mp4" />
+      <source src="./Adele's Dream.mp3" type="audio/mpeg" />
+      <source src="./bgm.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- VIEW 1: 发起人配置页（你先做一遍） -->
+    <section id="view-setup" class="view">
+      <div class="card">
+        <div class="hero-dog-wrap" id="setupDogSlot"></div>
+        <h1 class="hero-title">先由你完成，再交给「曼」</h1>
+        <p class="hero-subtitle">一份用心理学标准量表 ECR-36 做的双人小狗互动礼物</p>
+
+        <div class="steps-mini">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <span>你先测完<br/>36 道 ECR</span>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <span>生成「曼」的<br/>专属链接</span>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <span>她做完解锁<br/>双人图谱</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="senderNameInput">
+            <span>你的署名（曼会在页面里看到）</span>
+            <span class="field-hint">已默认设为「铨」，可按需微调</span>
+          </label>
+          <input id="senderNameInput" class="text-input" type="text" maxlength="16" value="铨" placeholder="比如：铨" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="introNoteInput">
+            <span>开场给「曼」的小纸条</span>
+            <span class="field-hint">可自由修改</span>
+          </label>
+          <textarea id="introNoteInput" class="text-area" maxlength="140">曼，我找了一套心理学上挺准的依恋测试，专门给你做了个小狗版。我先认真答完了一遍，把我的答案藏在终点的小狗信封里啦，等你做完我们一起拆开看 🐾</textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="endNoteInput">
+            <span>终点悄悄话（曼做完并拆封后看到）</span>
+            <span class="field-hint">最显用心的彩蛋</span>
+          </label>
+          <textarea id="endNoteInput" class="text-area" maxlength="180">不管测出来是哪一种小狗，我都挺想慢慢了解你、读懂你心里那些不常说出口的小弯弯绕绕。谢谢你认真答完这 36 题，记得把结果卡片发给我看呀 ☀️</textarea>
+        </div>
+
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="startSenderQuizBtn">🐾 我先开始测（36 题）</button>
+          <button class="btn btn-ghost" id="previewManBtn">先预览「曼」点开链接的效果</button>
+        </div>
+        <div id="bgmMissingHint" class="warn-banner" style="display:none; margin-top:12px; margin-bottom:0; background:#FFF8EE; border-color:rgba(217,122,70,0.3); color:#7A5438;">
+          🎵 <strong>背景音提示：</strong>将《Adele's Dream》音频命名为 <code>adeles-dream.mp3</code> 放到与 <code>index.html</code> 同目录一起上传，即可自动柔和播放（初始音量 32%，右上角随时可关）。
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 曼的专属欢迎封面 -->
+    <section id="view-man-welcome" class="view">
+      <div class="card">
+        <div class="hero-dog-wrap" id="manDogSlot"></div>
+        <h1 class="hero-title">曼，这只小狗给你带了封信</h1>
+        <p class="hero-subtitle" id="manWelcomeSub">TA 已提前做完测试，把答案藏在终点等你一起揭晓</p>
+
+        <div class="badge-row">
+          <span class="mini-tag">🔬 心理学 ECR-36 学术原版</span>
+          <span class="mini-tag">🐶 小狗陪跑 · 温柔分段</span>
+          <span class="mini-tag">💾 自动存进度 · 随时续填</span>
+        </div>
+
+        <div class="note-letter">
+          <p id="manIntroNoteText"></p>
+          <div class="note-sign" id="manIntroSign"></div>
+        </div>
+
+        <div class="card-soft" style="margin-bottom: 16px; font-size: 13px; color: var(--text-sub);">
+          ✨ <strong>轻松作答提示：</strong>不用反复纠结，凭第一直觉点一下圆圈就会自动跳下一题，大约 3 分钟就能拆开终点信封；进度也会随时帮你自动存好。
+        </div>
+
+        <div id="resumeBanner" class="warn-banner" style="display:none; background:#EEF7F1; border-color:#A8D2B7; color:#2E6342;"></div>
+
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="startManQuizBtn">🐾 牵起小狗，开始测试</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 答题页面（发起人与曼共用，按视角定制细节） -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <span id="quizRoleLabel">第 1 / 36 题</span>
+          <span class="stage-pill" id="quizStagePill">第 1 段 · 热身散步</span>
+        </div>
+        <div class="track-wrap">
+          <div class="track-fill" id="trackFill"></div>
+          <div class="track-milestone" id="ms1" style="left: 25%;">🦴</div>
+          <div class="track-milestone" id="ms2" style="left: 50%;">🦴</div>
+          <div class="track-milestone" id="ms3" style="left: 75%;">🦴</div>
+          <div class="track-milestone" id="ms4" style="left: 100%;">💌</div>
+          <div class="runner-dog" id="runnerDog" title="摸摸小狗">
+            <div class="dog-bubble" id="dogBubble">摸摸狗头，继续冲！</div>
+            <svg viewBox="0 0 64 56" width="34" height="30" fill="none">
+              <ellipse cx="30" cy="40" rx="18" ry="11" fill="#E8A262"/>
+              <path d="M46 37 Q56 26 53 19" stroke="#D97A46" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="20" cy="24" r="14" fill="#F2B475"/>
+              <ellipse cx="18" cy="29" rx="9" ry="7" fill="#FFF4E6"/>
+              <path d="M10 15 L7 5 L17 11 Z" fill="#D97A46"/>
+              <path d="M24 11 L32 5 L31 16 Z" fill="#D97A46"/>
+              <circle cx="15" cy="22" r="2.2" fill="#3B2F2A"/>
+              <circle cx="24" cy="22" r="2.2" fill="#3B2F2A"/>
+              <ellipse cx="19.5" cy="26.5" rx="2.8" ry="2" fill="#3B2F2A"/>
+              <path d="M17 29.5 Q19.5 32 22 29.5" stroke="#3B2F2A" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="12" cy="26" r="2.2" fill="#F29B8F" opacity="0.7"/>
+              <circle cx="27" cy="26" r="2.2" fill="#F29B8F" opacity="0.7"/>
+              <rect x="16" y="45" width="5" height="8" rx="2.5" fill="#D97A46"/>
+              <rect x="34" y="45" width="5" height="8" rx="2.5" fill="#D97A46"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="card q-card">
+        <div>
+          <div class="q-num-line">
+            <span class="q-index" id="qIndexTag">QUESTION 01 / 36</span>
+            <span class="q-saved-tip" id="qSavedTip">已自动保存</span>
+          </div>
+          <div class="q-text" id="qText">加载题目中...</div>
+        </div>
+
+        <div>
+          <div class="scale-labels">
+            <span>非常不同意</span>
+            <span>中立</span>
+            <span>非常同意</span>
+          </div>
+          <div class="scale-row" id="scaleRow"></div>
+          <div class="q-nav">
+            <button class="nav-link-btn" id="prevQBtn">← 上一题</button>
+            <span style="font-size:11.5px; color:var(--text-mute); text-align:center; padding:0 6px;" id="qHelperHint">凭亲密关系中的常态直觉作答</span>
+            <button class="nav-link-btn" id="nextQBtn">下一题 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: 发起人完成页（展示自己结果 + 生成给曼的专属链接） -->
+    <section id="view-sender-done" class="view">
+      <div class="card">
+        <div style="text-align:center; margin-bottom:10px;">
+          <span class="mini-tag" style="background:var(--sage-bg); color:var(--sage);">✅ 你的答案已封存进小狗信封</span>
+        </div>
+        <h2 class="hero-title" style="font-size:22px;">给「曼」的专属链接已生成</h2>
+        <p class="hero-subtitle" style="margin-bottom:12px;">把下面的链接发给曼，她做完 36 题就能拆开你的答案并把结果发回来</p>
+
+        <div id="localFileWarn" class="warn-banner" style="display:none;">
+          ⚠️ <strong>本地预览提示：</strong>你当前是在电脑本地打开 HTML 文件。先按说明传到 GitHub Pages，从线上网址打开再测并复制链接，发给曼才能在微信里直接点开哦！
+        </div>
+
+        <div class="link-box" id="generatedLinkBox"></div>
+
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="copyInviteMsgBtn">💌 复制微信邀请语 + 专属链接</button>
+          <button class="btn btn-secondary" id="copyRawLinkBtn">🔗 仅复制给曼的专属链接</button>
+          <button class="btn btn-ghost" id="tryAsManBtn">🐶 亲自试玩「曼」看到的界面</button>
+        </div>
+      </div>
+
+      <div class="card" id="senderSelfResultCard"></div>
+    </section>
+
+    <!-- VIEW 5: 曼的结果页 & 双人揭晓页（同时支持发起人点开回传链接查看） -->
+    <section id="view-final-result" class="view">
+      <!-- Part A: 曼的个人报告 -->
+      <div class="card" id="manPersonalCard"></div>
+
+      <!-- Part B: 拆信封触发卡（曼刚做完时显示；回看模式直接展开） -->
+      <div class="envelope-card" id="envelopeTrigger" style="display:none;">
+        <div class="wax-seal">🐾</div>
+        <h2 style="font-family:var(--font-serif); font-size:21px; margin:0 0 6px;" id="envelopeTitle">拆开 TA 提前留下的信封</h2>
+        <p style="font-size:13.5px; color:var(--text-sub); margin:0 0 14px;">看看我们落在依恋星图的哪两个位置、最默契的 5 题，以及留给曼的悄悄话</p>
+        <span class="btn btn-primary" style="width:auto; padding:10px 26px; font-size:14.5px;">💌 点击拆封答案</span>
+      </div>
+
+      <!-- Part C: 双人对比与悄悄话揭晓区 -->
+      <div id="pairRevealSection" style="display:none;">
+        <!-- 终点悄悄话 -->
+        <div class="card" id="endNoteCard">
+          <div class="section-title" style="margin-top:0;">💌 写给 曼 的终点悄悄话</div>
+          <div class="note-letter" style="margin:10px 0 0;">
+            <p id="revealEndNoteText"></p>
+            <div class="note-sign" id="revealEndNoteSign"></div>
+          </div>
+        </div>
+
+        <!-- 双人星图与相处指南 -->
+        <div class="card" id="pairChartCard">
+          <div class="section-title" style="margin-top:0;">✨ 我们的双人依恋星图</div>
+          <p class="desc-p" style="font-size:13px; color:var(--text-sub); margin-bottom:8px;">
+            横轴为<strong>依恋回避</strong>（越靠右越需要独处空间），纵轴为<strong>依恋焦虑</strong>（越靠上越在意被确认与回应）。
+          </p>
+          <div class="chart-wrap">
+            <div id="pairSvgContainer"></div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:var(--primary);"></i>曼</span>
+              <span><i class="legend-dot" style="background:var(--sage);"></i><em id="legendSenderName" style="font-style:normal;">TA</em></span>
+            </div>
+          </div>
+
+          <div class="score-grid" id="pairSummaryGrid"></div>
+
+          <div class="pair-guide-box" id="pairGuideBox"></div>
+        </div>
+
+        <!-- 默契题与差异题 + 完整 36 题对比 -->
+        <div class="card" id="pairQuestionsCard">
+          <div class="section-title" style="margin-top:0;">🐾 我们最默契的 5 道题</div>
+          <div id="sameQuestionsList"></div>
+
+          <div class="section-title" style="margin-top:18px;">🌈 我们最不一样、值得聊一聊的 5 道题</div>
+          <div id="diffQuestionsList"></div>
+
+          <button class="accordion-btn" id="toggleAllCmpBtn">
+            <span>📖 查看全部 36 题双人答案对照</span>
+            <span id="toggleAllArrow">展开 ▾</span>
+          </button>
+          <div class="all-compare-list" id="allCompareList"></div>
+        </div>
+
+        <!-- 分享回传操作区 -->
+        <div class="card" id="shareBackCard">
+          <div class="section-title" style="margin-top:0;" id="shareCardTitle">🎁 把这份结果分享给 TA</div>
+          <p class="desc-p" style="font-size:13px; color:var(--text-sub);" id="shareCardDesc">
+            可以保存下面的双人纪念卡片图片发给对方，也可以直接复制回传链接让对方看到完整的逐题对比！
+          </p>
+          <div class="btn-stack">
+            <button class="btn btn-primary" id="makePosterBtn">🖼️ 生成双人纪念卡片（可保存发微信）</button>
+            <button class="btn btn-sage" id="copyReturnLinkBtn">🔗 复制「回传结果链接」发给对方</button>
+            <button class="btn btn-secondary" id="copyTextSummaryBtn">📋 复制双人结果文字战报</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      量表依据：Brennan, Clark &amp; Shaver (1998) · 李同归 &amp; 加藤和生 (2006) ECR 中文修订版<br/>
+      纯本地运算 · 答案仅编码于你们两人的专属链接中，不上传任何服务器
+    </footer>
+  </div>
+
+  <!-- Milestone Modal -->
+  <div class="modal-backdrop" id="milestoneModal">
+    <div class="modal-box">
+      <div id="milestoneDogSlot" style="display:flex; justify-content:center;"></div>
+      <h3 id="milestoneTitle">第一小段达成！</h3>
+      <p id="milestoneDesc"></p>
+      <button class="btn btn-primary" id="milestoneContinueBtn">继续牵着小狗走 🐾</button>
+    </div>
+  </div>
+
+  <!-- Poster Modal -->
+  <div class="modal-backdrop" id="posterModal">
+    <div class="modal-box" style="max-width:420px; padding:18px;">
+      <h3 style="margin-top:2px; font-size:17px;">双人依恋纪念卡片 🐾</h3>
+      <p style="font-size:12.5px; margin-bottom:10px;">微信里<strong>长按下方图片</strong>即可保存或直接转发</p>
+      <img id="posterPreviewImg" class="poster-img" alt="双人依恋纪念卡片" />
+      <div class="btn-stack" style="margin-top:8px;">
+        <button class="btn btn-primary" id="downloadPosterBtn">⬇️ 保存图片到设备</button>
+        <button class="btn btn-ghost" id="closePosterBtn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. Academic ECR 36-item Scale (Brennan 1998 / Li Tonggui 2006)
+      // Odd items (1..35): Avoidance (av), 9 reversed: 3,15,19,25,27,29,31,33,35
+      // Even items (2..36): Anxiety (an), 1 reversed: 22
+      // ============================================================
+      const ECR_ITEMS = [
+        { id: 1,  dim: 'av', rev: false, text: '总的来说，我不喜欢让恋人知道自己内心深处的感觉。' },
+        { id: 2,  dim: 'an', rev: false, text: '我担心我会被抛弃。' },
+        { id: 3,  dim: 'av', rev: true,  text: '我觉得跟恋人亲近是一件惬意的事情。' },
+        { id: 4,  dim: 'an', rev: false, text: '我很担心我的恋爱关系。' },
+        { id: 5,  dim: 'av', rev: false, text: '当恋人开始要跟我亲近时，我发现我自己在退缩。' },
+        { id: 6,  dim: 'an', rev: false, text: '我担心恋人不会像我关心对方那样地关心我。' },
+        { id: 7,  dim: 'av', rev: false, text: '当恋人希望跟我非常亲近时，我会觉得不自在。' },
+        { id: 8,  dim: 'an', rev: false, text: '我有点担心会失去恋人。' },
+        { id: 9,  dim: 'av', rev: false, text: '我觉得对恋人开诚布公，不是一件很舒服的事。' },
+        { id: 10, dim: 'an', rev: false, text: '我常常希望恋人对我的感情和我对恋人的感情一样强烈。' },
+        { id: 11, dim: 'av', rev: false, text: '我想与恋人亲近，但我又总是会退缩不前。' },
+        { id: 12, dim: 'an', rev: false, text: '我常常想与恋人融为一体，但这有时会把对方吓跑。' },
+        { id: 13, dim: 'av', rev: false, text: '当恋人跟我太过亲密的时候，我就会很紧张，甚至想要逃离。' },
+        { id: 14, dim: 'an', rev: false, text: '我担心一个人独处。' },
+        { id: 15, dim: 'av', rev: true,  text: '我愿意把我内心的想法和感觉告诉恋人，我觉得这是一件自在的事情。' },
+        { id: 16, dim: 'an', rev: false, text: '我极度渴望与恋人亲密，这有时反而会让对方退缩。' },
+        { id: 17, dim: 'av', rev: false, text: '当恋人想要过于亲近时，我会刻意保持距离。' },
+        { id: 18, dim: 'an', rev: false, text: '我需要恋人不断向我保证，对方是爱我的。' },
+        { id: 19, dim: 'av', rev: true,  text: '我觉得我比较容易与恋人亲近。' },
+        { id: 20, dim: 'an', rev: false, text: '我有时觉得自己在要求恋人表现出更多的感情和投入。' },
+        { id: 21, dim: 'av', rev: false, text: '我发现让我依赖恋人，是一件困难的事情。' },
+        { id: 22, dim: 'an', rev: true,  text: '我并不是常常担心被恋人抛弃。' },
+        { id: 23, dim: 'av', rev: false, text: '我倾向于不跟恋人过分亲密。' },
+        { id: 24, dim: 'an', rev: false, text: '如果我无法得到恋人的注意和关心，我会心烦意乱或者生气。' },
+        { id: 25, dim: 'av', rev: true,  text: '我跟恋人什么事情都讲。' },
+        { id: 26, dim: 'an', rev: false, text: '我发现恋人并不愿意像我所想的那样跟我亲近。' },
+        { id: 27, dim: 'av', rev: true,  text: '我经常与恋人讨论我所遇到的问题以及我关心的事情。' },
+        { id: 28, dim: 'an', rev: false, text: '如果我还没有恋人的话，我会感到有点焦虑和不安。' },
+        { id: 29, dim: 'av', rev: true,  text: '我觉得依赖恋人是很自在的事情。' },
+        { id: 30, dim: 'an', rev: false, text: '如果恋人不能像我所希望的那样在我身边时，我会感到灰心丧气。' },
+        { id: 31, dim: 'av', rev: true,  text: '我并不介意向恋人寻求安慰、听取劝告或得到帮助。' },
+        { id: 32, dim: 'an', rev: false, text: '如果在我需要的时候，恋人却不在我身边，我会感到沮丧。' },
+        { id: 33, dim: 'av', rev: true,  text: '在需要的时候，我向恋人求助是很有用的。' },
+        { id: 34, dim: 'an', rev: false, text: '当恋人不赞同我时，我觉得确实是我不好。' },
+        { id: 35, dim: 'av', rev: true,  text: '我会在很多事情上向恋人求助，包括寻求安慰和得到承诺。' },
+        { id: 36, dim: 'an', rev: false, text: '当恋人不花时间和我在一起时，我会感到怨恨。' }
+      ];
+
+      const SCALE_WORDING = ['非常不同意', '比较不同意', '有点不同意', '中立', '有点同意', '比较同意', '非常同意'];
+
+      // ============================================================
+      // 2. Attachment Type Profiles (Warm, accurate, dog-themed + ENFP note)
+      // ============================================================
+      const TYPE_META = {
+        secure: {
+          key: 'secure',
+          name: '安全型依恋',
+          short: '安全型',
+          dogAlias: '☀️ 暖阳金毛系小狗',
+          color: '#5E9472',
+          bg: '#EEF7F1',
+          tagline: '既能舒展地去爱，也能安心地做自己',
+          summary: '你在亲密关系中拥有非常珍贵的内在底气：既愿意把真实的喜怒哀乐分享给在意的人，也不会因为暂时的独处或小摩擦就轻易怀疑自己不被爱。',
+          strength: '你擅长用直接而温和的方式表达需求，能接住对方的情绪，也允许彼此保留独立的呼吸空间。',
+          gentleTip: '哪怕底色很稳，偶尔也会有累的时候——记得允许自己也有撒娇、脆弱、被优先照顾的时刻。',
+          enfpNote: '作为 ENFP，你本来就像自带阳光的小太阳，配上安全型底色更是极其迷人的组合：你的热情不会让人觉得窒息，反而像暖融融的金毛一样，让人靠近就觉得世界变明亮了。保持这份自在松弛的节奏，真正懂你的人会觉得你特别可爱。'
+        },
+        preoccupied: {
+          key: 'preoccupied',
+          name: '焦虑专注型依恋',
+          short: '焦虑型',
+          dogAlias: '☁️ 粘人比熊系小狗',
+          color: '#D96B6B',
+          bg: '#FDF0F0',
+          tagline: '心热得很快，也很在意每一次认真的回应',
+          summary: '你对亲密和情感联结有着极高的敏锐度，一旦认真喜欢上一个人，就会把很真诚、很丰沛的爱交出去；同时也很容易从对方的语气、回复速度和细节里反复确认“你是不是同样在意我”。',
+          strength: '你共情力极强、重感情、愿意为关系投入热情和温度，总能第一时间察觉到对方的情绪变化。',
+          gentleTip: '当心里的小警报响起时，试着先深呼吸抱抱自己——对方没秒回或沉默，很多时候只是累了，并不是不爱了。直接说“我有点想你了，求抱抱”会比独自胡思乱想轻松很多。',
+          enfpNote: 'ENFP 丰富的想象力加上细腻的雷达，很容易在没收到回应的半小时里脑补出八百集剧情。其实你不是“太敏感”，你只是太渴望真诚的双向奔赴。遇到愿意给足明确偏爱和耐心回应的人，你那颗爱胡思乱想的小心脏很快就会安稳下来。'
+        },
+        dismissing: {
+          key: 'dismissing',
+          name: '疏离回避型依恋',
+          short: '回避型',
+          dogAlias: '🍂 慢热柴犬系小狗',
+          color: '#5D7E96',
+          bg: '#EEF4F8',
+          tagline: '很珍惜自由与边界，爱意藏在克制的细节里',
+          summary: '你习惯靠自己消化情绪和解决问题，觉得保持独立最踏实。当关系突然贴得太近或情绪浓度太高时，本能会想先退半步透透气——这不代表你冷漠，只是你需要按自己的节奏慢慢敞开。',
+          strength: '你情绪稳定、独立清醒、不轻易情绪勒索，一旦真正把某个人放进安全圈里，往往非常长情和靠谱。',
+          gentleTip: '当你想一个人待会儿充电时，试着提前留一句温柔的“路标”（比如“我今天有点累，想安静放空两小时，晚点找你”），对方就不会误会你在推开他。',
+          enfpNote: '很多人以为 ENFP 永远外向粘人，其实不少 ENFP 都是“社交场上的小太阳，亲密关系里的慢热柴犬”——热闹归热闹，心里最深的那扇门其实只对极少数人留着缝。别勉强自己秒变粘人精，按舒服的步调一点点分享脆弱就已经很棒了。'
+        },
+        fearful: {
+          key: 'fearful',
+          name: '恐惧回避型依恋',
+          short: '恐惧型',
+          dogAlias: '🌙 敏感修狗系（外冷内软）',
+          color: '#8E6FA8',
+          bg: '#F5F0FA',
+          tagline: '心里藏着很深的渴望，却总想先护住脆弱的自己',
+          summary: '你对真挚的亲密其实怀有非常柔软的向往，但过往的经验或敏锐的直觉又总提醒你“太投入可能会受伤”。所以你常在“好想靠近抱一抱”和“算了还是先缩回壳里吧”之间轻轻拉扯。',
+          strength: '你极其真诚且富有洞察力，能深刻理解人性的复杂，也比大多数人都懂得珍惜一份不被辜负的温柔。',
+          gentleTip: '你不需要一下子交出全部信任。把“信任”拆成很多次很小很小的测试——从分享一件微小的小事开始，让时间证明：靠近也可以是安全、温暖、不疼的。',
+          enfpNote: 'ENFP 的热情外表经常帮大家挡住了你内心的犹豫：表面上说说笑笑像一只快乐小狗，转过身却会悄悄担心自己会不会太麻烦别人、会不会在最信任的时候落空。其实你完全值得一份既不逼迫你、也不会突然消失的稳稳偏爱。'
+        }
+      };
+
+      // ============================================================
+      // 3. 16 Pair Compatibility Guides (manType + senderType)
+      // ============================================================
+      function getPairGuide(manType, senderType, senderName) {
+        const key = manType + '_' + senderType;
+        const s = senderName || 'TA';
+        const guides = {
+          secure_secure: {
+            title: '双暖阳同频组合 · 舒展又踏实',
+            spark: `曼和${s}都拥有偏安全型的内在底色，就像两只晒着暖阳并肩散步的小狗——彼此信任、不爱冷战内耗，相处起来既有热烈的分享欲，也有舒服的松弛感。`,
+            watch: '因为两个人都很懂事、很体谅对方，偶尔反而会习惯“小事就算了”，别忘了定期聊聊各自的小委屈和小期待。',
+            secret: '保持日常的小仪式感和偶尔的幼稚撒娇，你们很容易把关系经营成彼此最放松的充电站。'
+          },
+          secure_preoccupied: {
+            title: '暖阳接住心跳 · 越处越安心',
+            spark: `曼身上稳定的安全感对${s}来说就像定海神针；而${s}细腻的在意与热情，也会让曼时常感受到被用心捧在手里的温度。`,
+            watch: `${s}在没收到及时回应时可能偶尔会小焦虑，曼如果刚好在忙没顾上看消息，容易让对方多想。`,
+            secret: `曼只需要多给一点“提前报备”或直白的夸奖（比如“刚才在忙，现在立刻来找你啦”），就能瞬间抚平${s} 90% 的小不安。`
+          },
+          secure_dismissing: {
+            title: '暖阳融化慢热 · 节奏刚刚好',
+            spark: `曼的舒展与不强迫，刚好给了慢热的${s}最舒服的靠近空间；而${s}的沉稳靠谱，也会让曼觉得这段关系既自由又扎实。`,
+            watch: `${s}累了习惯自己躲起来消化，曼可能会觉得“怎么突然安静了”。其实那只是柴犬回窝充会儿电，不是疏远。`,
+            secret: `给${s}一点安静的独处时间，同时温柔告诉对方“你随时可以跟我分享烦恼”，慢慢地对方会越来越愿意向曼敞开。`
+          },
+          secure_fearful: {
+            title: '温柔灯塔组合 · 慢慢长出安全感',
+            spark: `曼稳定的情绪底色，正是${s}内心最渴望的“安全基地”；而${s}细腻敏感的洞察力，一旦放下防备，会回馈极其深厚真挚的爱。`,
+            watch: `${s}有时会突然退缩一下来试探“你还在不在”，其实并不是讨厌曼，而是怕自己靠太近会受伤。`,
+            secret: `一致性与耐心就是最好的解药——曼用稳定、不突然消失的温柔回应，会一点点让${s}确认“在曼这里不用戴盔甲”。`
+          },
+          preoccupied_secure: {
+            title: '被稳稳接住的浪漫 · 越爱越放松',
+            spark: `曼的热情、敏感和全情投入，遇到情绪稳定的${s}，是最能滋养彼此的组合——曼不用再小心翼翼猜心思，可以放心做一只快乐小狗。`,
+            watch: '曼内心的小雷达启动时，可能会下意识用小情绪或反话来确认在乎，其实直接说出来效果更好。',
+            secret: `${s}记住多给曼具体、及时的小回应（比如回消息带点温度、主动表达喜欢），曼的安全感满格时会回馈双倍的明媚与甜度。`
+          },
+          preoccupied_preoccupied: {
+            title: '高浓度双倍心动 · 热烈又粘人',
+            spark: `曼和${s}都是心里装着一团火的人，对爱认真、情绪共振极强，开心的时候能一起飞上天，是那种秒懂对方细微情绪的灵魂拍档。`,
+            watch: '两个人都太在意对方，容易因为一点小误会同时紧张，陷入“我怕你不高兴，你怕我不喜欢你”的可爱小内耗。',
+            secret: '提前约定一个“休战暗号”（比如发一只小狗表情包 = 我只是想要抱抱，不是生你气），把猜测换成直白讨抱，感情会甜度爆表。'
+          },
+          preoccupied_dismissing: {
+            title: '一热一慢的互补 · 读懂彼此的语言',
+            spark: `曼像小太阳一样给关系带来鲜活的生命力与表达欲，${s}像冷静的锚点带来沉稳和理性，彼此身上都有对方欣赏的特质。`,
+            watch: '这是心理学里最经典的“你进一步、我退半步”张力：曼焦虑时想立刻沟通确认，${s}有压力时却本能想先安静一下。',
+            secret: `把“沉默”翻译清楚：${s}需要冷静时先说“我需要半小时整理一下，绝对不会冷战，等会一定找你”；曼也给彼此留出这半小时的缓冲，两个人就能把拉扯变成默契。`
+          },
+          preoccupied_fearful: {
+            title: '细腻灵魂共振 · 用坦诚替代猜谜',
+            spark: `曼和${s}都拥有极高的情感感知力，特别能懂彼此内心那些柔软又容易受伤的角落，聊深层心事时往往一拍即合。`,
+            watch: `当曼很想确认关系时，${s}偶尔可能会因为紧张而暂时收起情绪，这容易触发曼的小警报。`,
+            secret: '把“我觉得你是不是……”换成“我刚刚有点小不安，想听你亲口告诉我”，少一点曲折试探，多一点直接温柔，就能彼此治愈。'
+          },
+          dismissing_secure: {
+            title: '自由与靠近兼得 · 舒服不窒息',
+            spark: `曼喜欢自在舒展的节奏，而稳定的${s}最懂得尊重边界——不会催促、不会情绪绑架，让曼既能保有自己的小世界，又知道身后一直有人在。`,
+            watch: '曼有时忙起来或进入放空状态，可能会忘了及时回应；虽然对方很包容，偶尔主动冒个泡会让对方开心一整天。',
+            secret: `曼不需要勉强自己天天报备，只需要在开心或有点累的时候，试着把那些微小片段分享给${s}，这就是最动人的亲密。`
+          },
+          dismissing_preoccupied: {
+            title: '慢热柴犬 × 热情小狗 · 校准步频',
+            spark: `${s}的热情和真诚很容易照亮曼的日常，而曼的清醒与独立也会让${s}觉得特别有魅力、很有安全依托。`,
+            watch: `${s}渴望高频的回应和确定感，而曼在关系贴太近或忙碌时偶尔想先退回自己的小空间透透气。`,
+            secret: `曼在想独处充电或忙碌时，提前扔一句“我去充会儿电，晚点回来找你玩 🐾”，就能让${s}安心等待；${s}也试着相信曼的安静只是充电，不是冷淡。`
+          },
+          dismissing_dismissing: {
+            title: '双倍清爽独立 · 默契留白派',
+            spark: `曼和${s}都是非常尊重彼此空间的人，相处极少有黏腻的束缚和无谓争吵，像两只各有小窝、但散步时会自然走在一起的独立柴犬。`,
+            watch: '两个人都太习惯“自己扛、不打扰对方”，久了容易把本来可以很甜的关心憋在心里，显得有点客气。',
+            secret: '刻意制造一点“低压力的共享时光”（一起看场电影、散步遛狗、互相分享今天的琐事），让心意多一点被看见的机会。'
+          },
+          dismissing_fearful: {
+            title: '克制里的温柔 · 慢慢卸下防备',
+            spark: `曼的理性边界感不会让${s}觉得有压迫感，而${s}骨子里的柔软与真诚，也常常能悄悄打动慢热的曼。`,
+            watch: '两个人在不确定时都容易先选择退后观望，可能心里都在意对方，表面上却谁都不好意思先迈出第一步。',
+            secret: '偶尔由其中一个人主动打破那层薄薄的礼貌（比如发一句“今天看到一只超像你的小狗”），只要有一点明确信号，两颗心就会迅速靠近。'
+          },
+          fearful_secure: {
+            title: '最治愈的港湾 · 放心把心交出来',
+            spark: `曼表面活泼有趣、内心却藏着小心翼翼的保护壳，而稳定温柔的${s}恰好拥有拆掉不安的耐心——不评判、不忽冷忽热，是极佳的治愈型搭档。`,
+            watch: '曼有时会在感觉越来越喜欢对方时突然有点胆怯，想先躲一下看看安不安全，这是很正常的自我保护反射。',
+            secret: `${s}保持清晰、稳定的偏爱和兑现承诺的小行动，曼试着在想退缩时对${s}说一句“我今天有点小敏感”，每一次被稳稳接住都会让关系更牢。`
+          },
+          fearful_preoccupied: {
+            title: '两颗柔软的心 · 把试探变成拥抱',
+            spark: `曼的细腻洞察与${s}的热烈直白彼此吸引，你们都很在意情感的真实深度，讨厌敷衍的表面关系。`,
+            watch: `${s}表达情绪比较直接，有时会让容易多想的曼瞬间紧张、想先缩一下；而曼一缩，又会让${s}更着急追问。`,
+            secret: '放慢半拍节奏：遇到情绪波动时先确认“我们是在一起解决问题的，不是要责怪谁”，先安抚情绪再聊事情，会越处越有默契。'
+          },
+          fearful_dismissing: {
+            title: '安静靠近的温柔 · 打破礼貌的墙',
+            spark: `曼欣赏${s}的克制与分寸感，${s}也很喜欢曼灵动却不纠缠的独特气质，相处起来有一种干净舒服的质感。`,
+            watch: `当${s}比较安静时，曼内心可能会默默猜测“是不是我哪里做得不够好”，然后自己也跟着退回壳里。`,
+            secret: `多用明确的小信号替代猜心：${s}多给一点直白的肯定（“跟你在一起很开心”），曼也试着把小疑问轻轻松松问出口，会发现误会瞬间就散了。`
+          },
+          fearful_fearful: {
+            title: '最懂彼此脆弱的同路人',
+            spark: `曼和${s}就像两只都很想贴贴、却又各自举着小盾牌的小狗——你们能秒懂对方言外之意里的敏感与在意，有着外人很难体会的深刻共鸣。`,
+            watch: '两个人都太怕被拒绝，所以常常在对方还没拒绝之前，就自己先小心翼翼地收起了期待。',
+            secret: '把“害怕受伤”说给对方听，本身就是最勇敢的靠近。约定好彼此不玩猜心游戏、不突然消失，两只小心翼翼的小狗就能成为彼此最暖的依靠。'
+          }
+        };
+        return guides[key] || guides.secure_secure;
+      }
+
+      // ============================================================
+      // 4. Brennan (1998) Fisher Linear Discriminant Scoring
+      // ============================================================
+      function scoreECR(answers) {
+        let avSum = 0, anSum = 0;
+        const scored = [];
+        for (let i = 0; i < ECR_ITEMS.length; i++) {
+          const item = ECR_ITEMS[i];
+          const raw = answers[i];
+          const val = item.rev ? (8 - raw) : raw;
+          scored.push(val);
+          if (item.dim === 'av') avSum += val;
+          else anSum += val;
+        }
+        const av = avSum / 18;
+        const an = anSum / 18;
+
+        // Brennan, Clark & Shaver (1998) exact Fisher discriminant functions
+        const fSecure      = (av * 3.2893296) + (an * 5.4725318) - 11.5307833;
+        const fPreoccupied = (av * 3.9246754) + (an * 9.7102446) - 28.4573220;
+        const fDismissing  = (av * 7.3654621) + (an * 4.9392039) - 22.2281088;
+        const fFearful     = (av * 7.2371075) + (an * 8.1776448) - 32.3553266;
+
+        const pairs = [
+          ['secure', fSecure],
+          ['preoccupied', fPreoccupied],
+          ['dismissing', fDismissing],
+          ['fearful', fFearful]
+        ];
+        pairs.sort((a, b) => b[1] - a[1]);
+
+        return {
+          av: Number(av.toFixed(2)),
+          an: Number(an.toFixed(2)),
+          type: pairs[0][0],
+          meta: TYPE_META[pairs[0][0]],
+          scored
+        };
+      }
+
+      // ============================================================
+      // 5. Compact Base64URL Encoding (36 answers -> 18 chars!)
+      // ============================================================
+      const B64U = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+
+      function encodeAnswers(ans) {
+        let out = '';
+        for (let i = 0; i < 36; i += 2) {
+          const a = (ans[i] || 4) - 1;
+          const b = (ans[i + 1] || 4) - 1;
+          out += B64U[a * 7 + b];
+        }
+        return out;
+      }
+
+      function decodeAnswers(str) {
+        if (!str || str.length !== 18) return null;
+        const ans = [];
+        for (let i = 0; i < 18; i++) {
+          const idx = B64U.indexOf(str[i]);
+          if (idx < 0 || idx >= 49) return null;
+          const a = Math.floor(idx / 7) + 1;
+          const b = (idx % 7) + 1;
+          ans.push(a, b);
+        }
+        return ans;
+      }
+
+      function encodePayload(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodePayload(b64) {
+        try {
+          let s = b64.replace(/-/g, '+').replace(/_/g, '/');
+          while (s.length % 4) s += '=';
+          const bin = atob(s);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const json = new TextDecoder().decode(bytes);
+          return JSON.parse(json);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // ============================================================
+      // 6. Original Inline Dog SVG Illustrations
+      // ============================================================
+      function getHeroDogSVG(mood) {
+        const scarfColor = mood === 'happy' ? '#6EA482' : '#E27D60';
+        const hasEnvelope = mood !== 'celebrate';
+        return `
+          <svg class="dog-svg-hero" viewBox="0 0 160 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft ground shadow -->
+            <ellipse cx="80" cy="136" rx="48" ry="8" fill="#EAD7C5" opacity="0.65"/>
+            <!-- Tail -->
+            <g class="dog-tail">
+              <path d="M116 108 C134 102 140 82 130 72 C123 65 114 75 117 85" stroke="#D97A46" stroke-width="11" stroke-linecap="round"/>
+            </g>
+            <!-- Body -->
+            <ellipse cx="82" cy="108" rx="37" ry="26" fill="#EBA667"/>
+            <ellipse cx="78" cy="113" rx="23" ry="18" fill="#FFF4E6"/>
+            <!-- Paws -->
+            <ellipse cx="58" cy="129" rx="10" ry="7" fill="#FFF4E6" stroke="#D97A46" stroke-width="2"/>
+            <ellipse cx="101" cy="129" rx="10" ry="7" fill="#FFF4E6" stroke="#D97A46" stroke-width="2"/>
+            <!-- Scarf -->
+            <path d="M51 89 Q80 102 109 89 Q106 99 80 104 Q54 99 51 89 Z" fill="${scarfColor}"/>
+            <path d="M92 97 L102 114 L92 116 L84 100 Z" fill="${scarfColor}"/>
+            <!-- Left Ear -->
+            <g class="dog-ear-l">
+              <path d="M46 56 L36 22 L66 39 Z" fill="#D97A46" stroke="#C56835" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M47 50 L42 30 L59 41 Z" fill="#F8C6A8"/>
+            </g>
+            <!-- Right Ear -->
+            <g class="dog-ear-r">
+              <path d="M114 56 L124 22 L94 39 Z" fill="#D97A46" stroke="#C56835" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M113 50 L118 30 L101 41 Z" fill="#F8C6A8"/>
+            </g>
+            <!-- Head -->
+            <ellipse cx="80" cy="64" rx="40" ry="34" fill="#F2B475"/>
+            <!-- Cream face mask -->
+            <path d="M46 69 C46 52 63 50 72 60 C77 65 83 65 88 60 C97 50 114 52 114 69 C114 86 98 96 80 96 C62 96 46 86 46 69 Z" fill="#FFF6EA"/>
+            <!-- Cute eyebrows -->
+            <ellipse cx="64" cy="49" rx="4.5" ry="2.6" fill="#FFF4E6" transform="rotate(-12 64 49)"/>
+            <ellipse cx="96" cy="49" rx="4.5" ry="2.6" fill="#FFF4E6" transform="rotate(12 96 49)"/>
+            <!-- Eyes -->
+            ${mood === 'celebrate'
+              ? `<path d="M58 61 Q64 54 70 61" stroke="#3B2F2A" stroke-width="3" stroke-linecap="round"/>
+                 <path d="M90 61 Q96 54 102 61" stroke="#3B2F2A" stroke-width="3" stroke-linecap="round"/>`
+              : `<circle cx="64" cy="61" r="4.5" fill="#3B2F2A"/>
+                 <circle cx="65.6" cy="59.4" r="1.6" fill="#FFFFFF"/>
+                 <circle cx="96" cy="61" r="4.5" fill="#3B2F2A"/>
+                 <circle cx="97.6" cy="59.4" r="1.6" fill="#FFFFFF"/>`
+            }
+            <!-- Blush -->
+            <ellipse cx="52" cy="70" rx="6" ry="3.6" fill="#F29B8F" opacity="0.55"/>
+            <ellipse cx="108" cy="70" rx="6" ry="3.6" fill="#F29B8F" opacity="0.55"/>
+            <!-- Nose & Smile -->
+            <ellipse cx="80" cy="71" rx="5.5" ry="4" fill="#3B2F2A"/>
+            <path d="M72 78 Q80 84 88 78" stroke="#3B2F2A" stroke-width="2.4" stroke-linecap="round"/>
+            ${hasEnvelope ? `
+              <!-- Envelope held in mouth -->
+              <g transform="translate(56, 80) rotate(-4)">
+                <rect x="0" y="0" width="48" height="30" rx="5" fill="#FFFFFF" stroke="#D97A46" stroke-width="2"/>
+                <path d="M2 3 L24 18 L46 3" stroke="#E8A262" stroke-width="2" fill="none"/>
+                <circle cx="24" cy="17" r="5" fill="#D96B6B"/>
+                <text x="24" y="19.8" text-anchor="middle" font-size="6.5" fill="#FFF">♥</text>
+              </g>
+            ` : `
+              <!-- Sparkles -->
+              <text x="22" y="42" font-size="16">✨</text>
+              <text x="128" y="46" font-size="16">🌸</text>
+            `}
+          </svg>
+        `;
+      }
+
+      // ============================================================
+      // 7. State Management & Persistence (Anti-procrastination auto-save)
+      // ============================================================
+      const STORAGE_PREFIX = 'man_ecr_dog_v1_';
+
+      const state = {
+        mode: 'setup', // 'setup' | 'man' | 'review'
+        quizRole: 'sender', // 'sender' | 'man'
+        senderName: '铨',
+        introNote: '',
+        endNote: '',
+        senderAnswers: null, // array(36)
+        manAnswers: null,    // array(36)
+        currentAnswers: new Array(36).fill(null),
+        currentIndex: 0,
+        shownMilestones: {},
+        payloadKey: 'default',
+        isPreview: false
+      };
+
+      const DOG_BUBBLES_MAN = [
+        '摸摸狗头，曼今天超棒 🐾',
+        '小狗陪着你慢慢走呀 ☀️',
+        '曼的直觉超敏锐，继续 ✨',
+        '终点信封里藏着 TA 的答案 💌',
+        '凭第一直觉点就好，很轻松！',
+        '再走几步就有小骨头奖励 🦴'
+      ];
+
+      const MINI_CHEERS_MAN = {
+        4:  '热身完毕！曼答得好认真 🐾',
+        13: '节奏超舒服，小狗给你摇尾巴 ✨',
+        22: '已经答完一大半啦，给你加满油 ☀️',
+        31: '最后 5 题咯，信封近在眼前 💌'
+      };
+
+      const MINI_CHEERS_SENDER = {
+        4:  '开局很稳，继续按真实感觉选 🐾',
+        13: '答得很认真，曼看到会开心的 ✨',
+        22: '已经超过一半啦，加油 ☀️',
+        31: '最后 5 题，马上生成专属链接 💌'
+      };
+
+      const DOG_BUBBLES_SENDER = [
+        '认真选哦，曼最后会看到的 🐾',
+        '正在把你的答案打包进信封 💌',
+        '越真诚，最后对答案越有趣 ✨',
+        '马上就能生成专属链接啦！'
+      ];
+
+      const STAGES = [
+        { min: 0,  max: 8,  label: '第 1 段 · 暖身散步' },
+        { min: 9,  max: 17, label: '第 2 段 · 渐入佳境' },
+        { min: 18, max: 26, label: '第 3 段 · 心事探秘' },
+        { min: 27, max: 35, label: '第 4 段 · 冲向信封' }
+      ];
+
+      const MILESTONES_MAN = {
+        9:  { title: '1/4 达成！小狗递上小红花 🌸', desc: '状态超棒！这才刚热完身，小狗给你攒了一朵小红花，继续轻松往下走吧。' },
+        18: { title: '已经过半啦，曼好厉害！🎉', desc: '奖励摸摸修狗头！前半程完成得超丝滑，喝口水歇两秒，一起走完后半段呀。' },
+        27: { title: '最后 9 题！终点就在前面 💌', desc: 'TA 提前写好的答案和悄悄话就藏在前方小狗窝里，马上就能亲手拆开啦！' }
+      };
+
+      const MILESTONES_SENDER = {
+        9:  { title: '1/4 完成啦 🐾', desc: '你的回答会被悄悄封存起来，等曼做完之后一起揭晓。' },
+        18: { title: '进度过半！✨', desc: '坚持按自己最真实的恋爱常态来选，这样两人的对比会特别准。' },
+        27: { title: '最后 9 题冲刺 💌', desc: '答完立刻生成给「曼」的专属小狗测试链接！' }
+      };
+
+      // Helpers
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      function showView(viewId) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        $(viewId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function getProgressKey() {
+        return STORAGE_PREFIX + state.quizRole + '_' + state.payloadKey;
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(getProgressKey(), JSON.stringify({
+            answers: state.currentAnswers,
+            index: state.currentIndex,
+            ts: Date.now()
+          }));
+        } catch (e) {}
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(getProgressKey());
+          if (!raw) return null;
+          const obj = JSON.parse(raw);
+          if (obj && Array.isArray(obj.answers) && obj.answers.length === 36) return obj;
+        } catch (e) {}
+        return null;
+      }
+
+      function clearProgress() {
+        try { localStorage.removeItem(getProgressKey()); } catch (e) {}
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg);
+        } catch (e) {
+          showToast('复制失败，请长按上方文字手动复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function getBaseUrl() {
+        return window.location.origin + window.location.pathname;
+      }
+
+      // ============================================================
+      // 8. Quiz Engine
+      // ============================================================
+      function startQuiz(role, resumeObj) {
+        state.quizRole = role;
+        state.shownMilestones = {};
+        if (resumeObj) {
+          state.currentAnswers = resumeObj.answers.slice();
+          const firstEmpty = state.currentAnswers.findIndex(v => v === null);
+          state.currentIndex = firstEmpty >= 0 ? firstEmpty : 0;
+        } else {
+          state.currentAnswers = new Array(36).fill(null);
+          state.currentIndex = 0;
+        }
+        $('topResetBtn').style.display = 'inline-block';
+        renderQuestion();
+        showView('view-quiz');
+      }
+
+      function renderQuestion() {
+        const idx = state.currentIndex;
+        const item = ECR_ITEMS[idx];
+        const answeredCount = state.currentAnswers.filter(v => v !== null).length;
+        const pct = Math.round((answeredCount / 36) * 100);
+
+        $('quizRoleLabel').textContent = (state.quizRole === 'man' ? '曼的进度 · ' : '你的进度 · ') + `第 ${idx + 1} / 36 题`;
+        const stage = STAGES.find(s => idx >= s.min && idx <= s.max) || STAGES[0];
+        $('quizStagePill').textContent = stage.label;
+
+        $('trackFill').style.width = `${pct}%`;
+        $('runnerDog').style.left = `${Math.max(4, Math.min(96, pct))}%`;
+        ['ms1', 'ms2', 'ms3', 'ms4'].forEach((id, i) => {
+          $(id).classList.toggle('passed', answeredCount >= (i + 1) * 9);
+        });
+
+        $('qIndexTag').textContent = `QUESTION ${String(idx + 1).padStart(2, '0')} / 36`;
+        $('qText').textContent = item.text;
+
+        const scaleRow = $('scaleRow');
+        scaleRow.innerHTML = '';
+        const chosen = state.currentAnswers[idx];
+
+        for (let val = 1; val <= 7; val++) {
+          const wrap = document.createElement('div');
+          wrap.className = 'scale-btn-wrap';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `scale-circle s${val}` + (chosen === val ? ' selected' : '');
+          btn.textContent = val;
+          btn.setAttribute('aria-label', SCALE_WORDING[val - 1]);
+          btn.onclick = () => selectAnswer(val);
+
+          const sub = document.createElement('div');
+          sub.className = 'scale-sub';
+          if (val === 1) sub.textContent = '很不同意';
+          else if (val === 4) sub.textContent = '中立';
+          else if (val === 7) sub.textContent = '很同意';
+
+          wrap.appendChild(btn);
+          wrap.appendChild(sub);
+          scaleRow.appendChild(wrap);
+        }
+
+        $('prevQBtn').disabled = idx === 0;
+        const isLast = idx === 35;
+        $('nextQBtn').textContent = isLast ? (chosen ? '完成提交 ✨' : '请先选择') : '下一题 →';
+        $('nextQBtn').disabled = chosen === null;
+      }
+
+      let autoNextTimer = null;
+      function selectAnswer(val) {
+        clearTimeout(autoNextTimer);
+        state.currentAnswers[state.currentIndex] = val;
+        saveProgress();
+
+        // Visual feedback + dog hop
+        const dog = $('runnerDog');
+        dog.classList.remove('hop');
+        void dog.offsetWidth;
+        dog.classList.add('hop');
+
+        renderQuestion();
+
+        const completedIdx = state.currentIndex + 1;
+        const allDone = state.currentAnswers.every(v => v !== null);
+
+        if (state.currentIndex < 35) {
+          autoNextTimer = setTimeout(() => {
+            // Check milestone at 9, 18, 27
+            if ((completedIdx === 9 || completedIdx === 18 || completedIdx === 27) && !state.shownMilestones[completedIdx]) {
+              state.shownMilestones[completedIdx] = true;
+              openMilestoneModal(completedIdx);
+            } else {
+              state.currentIndex++;
+              renderQuestion();
+              // Gentle non-intrusive dog bubble encouragement every few questions (4, 13, 22, 31)
+              const cheers = state.quizRole === 'man' ? MINI_CHEERS_MAN : MINI_CHEERS_SENDER;
+              if (cheers[completedIdx] && !state.shownMilestones['c_' + completedIdx]) {
+                state.shownMilestones['c_' + completedIdx] = true;
+                showDogCheer(cheers[completedIdx]);
+              }
+            }
+          }, 210);
+        } else if (allDone) {
+          autoNextTimer = setTimeout(() => finishQuiz(), 260);
+        }
+      }
+
+      function showDogCheer(text) {
+        const b = $('dogBubble');
+        if (!b) return;
+        b.textContent = text;
+        b.classList.add('show');
+        clearTimeout(b._t);
+        b._t = setTimeout(() => b.classList.remove('show'), 2600);
+      }
+
+      function openMilestoneModal(num) {
+        const map = state.quizRole === 'man' ? MILESTONES_MAN : MILESTONES_SENDER;
+        const m = map[num];
+        $('milestoneDogSlot').innerHTML = getHeroDogSVG('celebrate');
+        $('milestoneDogSlot').querySelector('svg').style.width = '112px';
+        $('milestoneDogSlot').querySelector('svg').style.height = '102px';
+        $('milestoneTitle').textContent = m.title;
+        $('milestoneDesc').textContent = m.desc;
+        $('milestoneModal').classList.add('open');
+      }
+
+      function finishQuiz() {
+        const missing = state.currentAnswers.findIndex(v => v === null);
+        if (missing >= 0) {
+          state.currentIndex = missing;
+          renderQuestion();
+          showToast(`第 ${missing + 1} 题还没选哦`);
+          return;
+        }
+        clearProgress();
+        if (state.quizRole === 'sender') {
+          state.senderAnswers = state.currentAnswers.slice();
+          renderSenderDone();
+          showView('view-sender-done');
+        } else {
+          state.manAnswers = state.currentAnswers.slice();
+          renderFinalResults(false);
+          showView('view-final-result');
+        }
+      }
+
+      // ============================================================
+      // 9. Render Personal Result Block
+      // ============================================================
+      function buildPersonalResultHTML(res, whoLabel, showEnfp) {
+        const m = res.meta;
+        const avPct = Math.round(((res.av - 1) / 6) * 100);
+        const anPct = Math.round(((res.an - 1) / 6) * 100);
+        return `
+          <div class="type-banner ${m.key}">
+            <div class="type-kicker">${whoLabel} · ECR-36 测评结果</div>
+            <div class="type-name" style="color:${m.color};">${m.name}</div>
+            <div class="type-dog-alias" style="color:${m.color};">${m.dogAlias}</div>
+            <div style="font-size:13.5px; color:#52423A;">${m.tagline}</div>
+          </div>
+
+          <div class="score-grid">
+            <div class="score-box">
+              <div class="score-box-label">
+                <span>依恋焦虑维度</span>
+                <span>${res.an >= 3.6 ? '偏敏感' : '较平稳'}</span>
+              </div>
+              <div class="score-val">${res.an.toFixed(2)} <small>/ 7.00</small></div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width:${anPct}%; background:#D96B6B;"></div></div>
+            </div>
+            <div class="score-box">
+              <div class="score-box-label">
+                <span>依恋回避维度</span>
+                <span>${res.av >= 3.5 ? '偏独立' : '易亲近'}</span>
+              </div>
+              <div class="score-val">${res.av.toFixed(2)} <small>/ 7.00</small></div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width:${avPct}%; background:#5D7E96;"></div></div>
+            </div>
+          </div>
+
+          <div class="section-title">🌿 你的亲密关系底色</div>
+          <p class="desc-p">${m.summary}</p>
+          <p class="desc-p"><strong>✨ 你的闪光点：</strong>${m.strength}</p>
+          <p class="desc-p"><strong>💛 温柔小提醒：</strong>${m.gentleTip}</p>
+
+          ${showEnfp ? `
+            <div class="enfp-box">
+              <div class="enfp-box-title">🐾 给 ENFP 小狗的专属小彩蛋</div>
+              <div style="font-size:13.5px; color:#5C4328; line-height:1.68;">${m.enfpNote}</div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // ============================================================
+      // 10. Render Sender Done View & Share Link
+      // ============================================================
+      function buildInviteUrl() {
+        const payload = {
+          v: 1,
+          n: state.senderName,
+          i: state.introNote,
+          m: state.endNote,
+          a: encodeAnswers(state.senderAnswers)
+        };
+        const token = encodePayload(payload);
+        return getBaseUrl() + '?d=' + token;
+      }
+
+      function buildReturnUrl() {
+        const payload = {
+          v: 1,
+          n: state.senderName,
+          i: state.introNote,
+          m: state.endNote,
+          a: encodeAnswers(state.senderAnswers),
+          b: encodeAnswers(state.manAnswers)
+        };
+        const token = encodePayload(payload);
+        return getBaseUrl() + '?r=' + token;
+      }
+
+      function renderSenderDone() {
+        const url = buildInviteUrl();
+        $('generatedLinkBox').textContent = url;
+        $('localFileWarn').style.display = window.location.protocol === 'file:' ? 'block' : 'none';
+
+        const senderRes = scoreECR(state.senderAnswers);
+        $('senderSelfResultCard').innerHTML = buildPersonalResultHTML(senderRes, `${state.senderName}（你的自测结果）`, false);
+
+        $('copyRawLinkBtn').onclick = () => copyText(url, '已复制给曼的专属链接 🔗');
+        $('copyInviteMsgBtn').onclick = () => {
+          const msg = `曼，我找了个心理学上挺准的依恋测试（ECR-36），专门给你做了个小狗版 🐶\n我已经先认真答完一遍、把答案藏在终点信封里啦！大概 3 分钟就能做完，拆开可以看到我的答案，也把你的结果发给我看看呀：\n${url}`;
+          copyText(msg, '已复制微信邀请语和链接 💌');
+        };
+        $('tryAsManBtn').onclick = () => {
+          state.isPreview = true;
+          enterManWelcome({
+            n: state.senderName,
+            i: state.introNote,
+            m: state.endNote,
+            a: encodeAnswers(state.senderAnswers)
+          }, 'preview');
+        };
+      }
+
+      // ============================================================
+      // 11. Render 2D Attachment SVG Map (Both Man & Sender)
+      // ============================================================
+      function buildPairSVG(manRes, senderRes, senderName) {
+        // Map score 1..7 to coordinates inside plot area
+        const padL = 44, padR = 20, padT = 26, padB = 36;
+        const W = 380, H = 310;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const mapX = (av) => padL + ((av - 1) / 6) * plotW;
+        const mapY = (an) => padT + plotH - ((an - 1) / 6) * plotH;
+
+        // Visual reference split near 3.55 (empirical midpoint)
+        const midX = mapX(3.5);
+        const midY = mapY(3.6);
+
+        const mx = mapX(manRes.av), my = mapY(manRes.an);
+        const sx = mapX(senderRes.av), sy = mapY(senderRes.an);
+
+        // Avoid label overlap when points are very close
+        const close = Math.hypot(mx - sx, my - sy) < 38;
+        const manLabelY = my < 54 ? my + 24 : my - 15;
+        const senderLabelY = close ? (my < 54 ? sy + 40 : sy + 24) : (sy < 54 ? sy + 24 : sy - 15);
+
+        return `
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+            <!-- 4 Soft Quadrant Fills -->
+            <rect x="${padL}" y="${padT}" width="${midX - padL}" height="${midY - padT}" fill="#FDF0F0" opacity="0.72"/>
+            <rect x="${midX}" y="${padT}" width="${padL + plotW - midX}" height="${midY - padT}" fill="#F5F0FA" opacity="0.75"/>
+            <rect x="${padL}" y="${midY}" width="${midX - padL}" height="${padT + plotH - midY}" fill="#EEF7F1" opacity="0.82"/>
+            <rect x="${midX}" y="${midY}" width="${padL + plotW - midX}" height="${padT + plotH - midY}" fill="#EEF4F8" opacity="0.78"/>
+
+            <!-- Frame & Midlines -->
+            <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" rx="10" fill="none" stroke="#E2CFC0" stroke-width="1.2"/>
+            <line x1="${midX}" y1="${padT}" x2="${midX}" y2="${padT + plotH}" stroke="#C9B2A0" stroke-dasharray="4 4" stroke-width="1.1"/>
+            <line x1="${padL}" y1="${midY}" x2="${padL + plotW}" y2="${midY}" stroke="#C9B2A0" stroke-dasharray="4 4" stroke-width="1.1"/>
+
+            <!-- Quadrant Labels -->
+            <text x="${padL + 10}" y="${padT + 18}" font-size="11" fill="#C45C5C" font-weight="600">焦虑型 · 比熊系</text>
+            <text x="${padL + plotW - 10}" y="${padT + 18}" text-anchor="end" font-size="11" fill="#7D5E96" font-weight="600">恐惧型 · 敏感修狗</text>
+            <text x="${padL + 10}" y="${padT + plotH - 10}" font-size="11" fill="#4C8260" font-weight="600">安全型 · 暖阳金毛</text>
+            <text x="${padL + plotW - 10}" y="${padT + plotH - 10}" text-anchor="end" font-size="11" fill="#4E6F87" font-weight="600">回避型 · 慢热柴犬</text>
+
+            <!-- Axes Labels -->
+            <text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#7A675D">← 更易亲近 · 依恋回避 (1~7) · 更需空间 →</text>
+            <text x="14" y="${padT + plotH / 2}" text-anchor="middle" font-size="11" fill="#7A675D" transform="rotate(-90 14 ${padT + plotH / 2})">依恋焦虑 (1~7) →</text>
+
+            <!-- Connecting Line -->
+            <line x1="${mx}" y1="${my}" x2="${sx}" y2="${sy}" stroke="#9A7FB8" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+
+            <!-- Sender Point -->
+            <circle cx="${sx}" cy="${sy}" r="12" fill="#5E9472" opacity="0.18"/>
+            <circle cx="${sx}" cy="${sy}" r="7.5" fill="#5E9472" stroke="#FFFFFF" stroke-width="2.2"/>
+            <rect x="${Math.max(padL + 2, Math.min(padL + plotW - 76, sx - 36))}" y="${senderLabelY - 11}" width="72" height="19" rx="9.5" fill="#5E9472"/>
+            <text x="${Math.max(padL + 38, Math.min(padL + plotW - 40, sx))}" y="${senderLabelY + 2}" text-anchor="middle" font-size="10.5" fill="#FFF" font-weight="600">${escapeXML((senderName || 'TA').slice(0, 6))}</text>
+
+            <!-- Man Point -->
+            <circle cx="${mx}" cy="${my}" r="14" fill="#D97A46" opacity="0.22"/>
+            <circle cx="${mx}" cy="${my}" r="8.5" fill="#D97A46" stroke="#FFFFFF" stroke-width="2.4"/>
+            <rect x="${Math.max(padL + 2, Math.min(padL + plotW - 58, mx - 28))}" y="${manLabelY - 11}" width="56" height="19" rx="9.5" fill="#D97A46"/>
+            <text x="${Math.max(padL + 30, Math.min(padL + plotW - 30, mx))}" y="${manLabelY + 2}" text-anchor="middle" font-size="10.5" fill="#FFF" font-weight="700">🐶 曼</text>
+          </svg>
+        `;
+      }
+
+      function escapeXML(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      // ============================================================
+      // 12. Render Final Dual Results & Comparison
+      // ============================================================
+      function renderFinalResults(autoRevealPair) {
+        const manRes = scoreECR(state.manAnswers);
+        const senderRes = scoreECR(state.senderAnswers);
+        const senderLabel = state.senderName || 'TA';
+
+        $('manPersonalCard').innerHTML = buildPersonalResultHTML(manRes, '曼的专属报告', true);
+
+        $('envelopeTitle').textContent = `拆开「${senderLabel}」提前留下的信封`;
+        $('legendSenderName').textContent = senderLabel;
+        $('revealEndNoteText').textContent = state.endNote || '不管测出来是什么型，我都很想慢慢了解你、读懂你。';
+        $('revealEndNoteSign').textContent = `—— 留给曼的 ${senderLabel}`;
+
+        // 2D SVG
+        $('pairSvgContainer').innerHTML = buildPairSVG(manRes, senderRes, senderLabel);
+
+        // Summary Grid
+        $('pairSummaryGrid').innerHTML = `
+          <div class="score-box" style="border-color:rgba(217,122,70,0.3);">
+            <div class="score-box-label"><span>🐶 曼</span><span style="color:${manRes.meta.color}; font-weight:700;">${manRes.meta.short}</span></div>
+            <div style="font-size:12.5px; color:var(--text-sub); margin-top:6px;">
+              焦虑 <strong>${manRes.an.toFixed(2)}</strong> · 回避 <strong>${manRes.av.toFixed(2)}</strong>
+            </div>
+          </div>
+          <div class="score-box" style="border-color:rgba(94,148,114,0.3);">
+            <div class="score-box-label"><span>🐾 ${escapeXML(senderLabel)}</span><span style="color:${senderRes.meta.color}; font-weight:700;">${senderRes.meta.short}</span></div>
+            <div style="font-size:12.5px; color:var(--text-sub); margin-top:6px;">
+              焦虑 <strong>${senderRes.an.toFixed(2)}</strong> · 回避 <strong>${senderRes.av.toFixed(2)}</strong>
+            </div>
+          </div>
+        `;
+
+        // Pair Guide
+        const guide = getPairGuide(manRes.type, senderRes.type, senderLabel);
+        $('pairGuideBox').innerHTML = `
+          <div class="pair-pill">💫 ${guide.title}</div>
+          <div class="pair-sub-item"><strong>我们的火花：</strong>${guide.spark}</div>
+          <div class="pair-sub-item"><strong>偶尔会卡壳的小瞬间：</strong>${guide.watch}</div>
+          <div class="pair-sub-item"><strong>给彼此的安全感密码：</strong>${guide.secret}</div>
+        `;
+
+        // Question-by-question comparison
+        const rows = ECR_ITEMS.map((it, idx) => {
+          const mVal = state.manAnswers[idx];
+          const sVal = state.senderAnswers[idx];
+          return {
+            id: it.id,
+            text: it.text,
+            mVal,
+            sVal,
+            diff: Math.abs(mVal - sVal),
+            extreme: Math.abs(mVal - 4) + Math.abs(sVal - 4)
+          };
+        });
+
+        // Top 5 most similar (preferring non-neutral interesting items when tied)
+        const sameTop = rows.slice().sort((a, b) => (a.diff - b.diff) || (b.extreme - a.extreme)).slice(0, 5);
+        // Top 5 most different
+        const diffTop = rows.slice().sort((a, b) => b.diff - a.diff).slice(0, 5);
+
+        const renderCmpHTML = (list) => list.map(r => `
+          <div class="cmp-item">
+            <div class="cmp-q">${r.id}. ${r.text}</div>
+            <div class="cmp-bars">
+              <div class="cmp-bar-row">
+                <span style="color:var(--primary-deep); font-weight:600;">曼</span>
+                <div class="cmp-track"><div class="cmp-fill-man" style="width:${(r.mVal / 7) * 100}%;"></div></div>
+                <span style="text-align:right; color:var(--text-sub);">${r.mVal} 分</span>
+              </div>
+              <div class="cmp-bar-row">
+                <span style="color:var(--sage); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeXML(senderLabel)}</span>
+                <div class="cmp-track"><div class="cmp-fill-sender" style="width:${(r.sVal / 7) * 100}%;"></div></div>
+                <span style="text-align:right; color:var(--text-sub);">${r.sVal} 分</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        $('sameQuestionsList').innerHTML = renderCmpHTML(sameTop);
+        $('diffQuestionsList').innerHTML = renderCmpHTML(diffTop);
+        $('allCompareList').innerHTML = renderCmpHTML(rows);
+
+        if (autoRevealPair) {
+          $('envelopeTrigger').style.display = 'none';
+          $('pairRevealSection').style.display = 'block';
+          $('shareCardTitle').textContent = '🖼️ 保存我们的双人纪念卡片';
+          $('shareCardDesc').textContent = '这是曼发回来的完整双人结果，你可以保存纪念卡片或复制文字战报。';
+          $('copyReturnLinkBtn').style.display = 'none';
+        } else {
+          $('envelopeTrigger').style.display = 'block';
+          $('pairRevealSection').style.display = 'none';
+          $('shareCardTitle').textContent = `🎁 把这份结果分享给「${senderLabel}」`;
+          $('shareCardDesc').textContent = '可以生成双人纪念卡片图片发给对方，也可以复制回传链接让对方看到你完整的 36 题答案和双人图谱！';
+          $('copyReturnLinkBtn').style.display = 'inline-flex';
+        }
+
+        // Bind share buttons
+        $('makePosterBtn').onclick = () => generatePoster(manRes, senderRes, senderLabel, guide);
+        $('copyReturnLinkBtn').onclick = () => {
+          const retUrl = buildReturnUrl();
+          const txt = `我做完啦 🐶\n我是【${manRes.meta.name} · ${manRes.meta.dogAlias}】（焦虑 ${manRes.an.toFixed(2)} / 回避 ${manRes.av.toFixed(2)}）\n点这里可以看我们俩的双人星图和我的 36 题答案对比：\n${retUrl}`;
+          copyText(txt, '已复制回传链接，直接发微信吧 💌');
+        };
+        $('copyTextSummaryBtn').onclick = () => {
+          const summary = `🐶 致 曼 · ECR-36 双人依恋测试报告\n`
+            + `——————————————\n`
+            + `• 曼：${manRes.meta.name}（${manRes.meta.dogAlias}）\n  焦虑 ${manRes.an.toFixed(2)} / 回避 ${manRes.av.toFixed(2)}\n`
+            + `• ${senderLabel}：${senderRes.meta.name}（${senderRes.meta.dogAlias}）\n  焦虑 ${senderRes.an.toFixed(2)} / 回避 ${senderRes.av.toFixed(2)}\n`
+            + `• 双人组合：${guide.title}\n`
+            + `——————————————\n`
+            + `我们的安全感密码：${guide.secret}`;
+          copyText(summary, '已复制双人文字战报 📋');
+        };
+      }
+
+      // ============================================================
+      // 13. Canvas 2x HD Dual Result Poster Generator (WeChat Friendly)
+      // ============================================================
+      function generatePoster(manRes, senderRes, senderLabel, guide) {
+        const W = 750, H = 1120;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Background gradient
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#FFFBF4');
+        grad.addColorStop(0.5, '#FFF5E8');
+        grad.addColorStop(1, '#F6F4EC');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft top glow
+        const rad = ctx.createRadialGradient(130, 120, 10, 130, 120, 260);
+        rad.addColorStop(0, 'rgba(248, 206, 162, 0.45)');
+        rad.addColorStop(1, 'rgba(248, 206, 162, 0)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, W, 420);
+
+        // Helper: rounded rect
+        function roundRect(x, y, w, h, r, fill, stroke) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+        }
+
+        function wrapText(text, x, y, maxW, lineH, maxLines) {
+          const chars = Array.from(text);
+          let line = '';
+          let count = 0;
+          for (let i = 0; i < chars.length; i++) {
+            const test = line + chars[i];
+            if (ctx.measureText(test).width > maxW && line) {
+              count++;
+              if (maxLines && count >= maxLines) {
+                ctx.fillText(line.slice(0, -1) + '…', x, y);
+                return y + lineH;
+              }
+              ctx.fillText(line, x, y);
+              line = chars[i];
+              y += lineH;
+            } else {
+              line = test;
+            }
+          }
+          if (line) {
+            ctx.fillText(line, x, y);
+            y += lineH;
+          }
+          return y;
+        }
+
+        // Main outer card
+        roundRect(34, 34, W - 68, H - 68, 36, '#FFFFFF', 'rgba(182, 134, 96, 0.22)');
+
+        // Top pill
+        roundRect(230, 68, 290, 42, 21, '#FCE8D5', null);
+        ctx.fillStyle = '#BD5F2E';
+        ctx.font = 'bold 20px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🐶 致 曼 · 双人依恋星图', W / 2, 96);
+
+        // Title
+        ctx.fillStyle = '#3B2F2A';
+        ctx.font = 'bold 34px "Songti SC", "STSong", serif';
+        ctx.fillText(`${manRes.meta.short} × ${senderRes.meta.short}`, W / 2, 162);
+
+        ctx.fillStyle = '#7A675D';
+        ctx.font = '21px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(guide.title, W / 2, 200);
+
+        // Two person boxes
+        roundRect(66, 228, 298, 146, 22, '#FFF8F0', 'rgba(217, 122, 70, 0.3)');
+        roundRect(386, 228, 298, 146, 22, '#F2F9F4', 'rgba(94, 148, 114, 0.3)');
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#BD5F2E';
+        ctx.font = 'bold 24px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('🐶 曼', 90, 268);
+        ctx.fillStyle = manRes.meta.color;
+        ctx.font = 'bold 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(manRes.meta.name, 90, 306);
+        ctx.fillStyle = '#6A584F';
+        ctx.font = '19px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(`焦虑 ${manRes.an.toFixed(2)}  ·  回避 ${manRes.av.toFixed(2)}`, 90, 344);
+
+        ctx.fillStyle = '#4A7F5E';
+        ctx.font = 'bold 24px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(`🐾 ${senderLabel.slice(0, 8)}`, 410, 268);
+        ctx.fillStyle = senderRes.meta.color;
+        ctx.font = 'bold 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(senderRes.meta.name, 410, 306);
+        ctx.fillStyle = '#6A584F';
+        ctx.font = '19px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(`焦虑 ${senderRes.an.toFixed(2)}  ·  回避 ${senderRes.av.toFixed(2)}`, 410, 344);
+
+        // 2D Plot Box
+        const px = 88, py = 404, pw = 574, ph = 360;
+        const mapX = (av) => px + ((av - 1) / 6) * pw;
+        const mapY = (an) => py + ph - ((an - 1) / 6) * ph;
+        const midX = mapX(3.5), midY = mapY(3.6);
+
+        // Quadrant fills
+        ctx.fillStyle = 'rgba(253, 240, 240, 0.85)'; ctx.fillRect(px, py, midX - px, midY - py);
+        ctx.fillStyle = 'rgba(245, 240, 250, 0.85)'; ctx.fillRect(midX, py, px + pw - midX, midY - py);
+        ctx.fillStyle = 'rgba(238, 247, 241, 0.90)'; ctx.fillRect(px, midY, midX - px, py + ph - midY);
+        ctx.fillStyle = 'rgba(238, 244, 248, 0.85)'; ctx.fillRect(midX, midY, px + pw - midX, py + ph - midY);
+
+        roundRect(px, py, pw, ph, 14, null, '#DFCBB9');
+
+        ctx.save();
+        ctx.setLineDash([7, 6]);
+        ctx.strokeStyle = '#C7AF9B';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(midX, py); ctx.lineTo(midX, py + ph); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(px, midY); ctx.lineTo(px + pw, midY); ctx.stroke();
+        ctx.restore();
+
+        // Quadrant captions
+        ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#C45C5C'; ctx.fillText('焦虑型 · 比熊系', px + 16, py + 30);
+        ctx.fillStyle = '#4C8260'; ctx.fillText('安全型 · 暖阳金毛', px + 16, py + ph - 16);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#7D5E96'; ctx.fillText('恐惧型 · 敏感修狗', px + pw - 16, py + 30);
+        ctx.fillStyle = '#4E6F87'; ctx.fillText('回避型 · 慢热柴犬', px + pw - 16, py + ph - 16);
+
+        // Axis hint
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#8F7B70';
+        ctx.font = '16px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('← 更易亲近 · 依恋回避 (1~7) · 更需空间 →', px + pw / 2, py + ph + 28);
+
+        // Connect dots
+        const mx = mapX(manRes.av), my = mapY(manRes.an);
+        const sx = mapX(senderRes.av), sy = mapY(senderRes.an);
+
+        ctx.save();
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = '#9A7FB8';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(sx, sy); ctx.stroke();
+        ctx.restore();
+
+        // Draw Sender Dot
+        ctx.beginPath(); ctx.arc(sx, sy, 20, 0, Math.PI * 2); ctx.fillStyle = 'rgba(94,148,114,0.22)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(sx, sy, 12, 0, Math.PI * 2); ctx.fillStyle = '#5E9472'; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+
+        // Draw Man Dot
+        ctx.beginPath(); ctx.arc(mx, my, 22, 0, Math.PI * 2); ctx.fillStyle = 'rgba(217,122,70,0.25)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(mx, my, 13, 0, Math.PI * 2); ctx.fillStyle = '#D97A46'; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+
+        // Labels near dots
+        const close = Math.hypot(mx - sx, my - sy) < 65;
+        const mLabY = my < py + 65 ? my + 38 : my - 24;
+        const sLabY = close ? (my < py + 65 ? sy + 70 : sy + 42) : (sy < py + 65 ? sy + 38 : sy - 24);
+
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const mxL = clamp(mx, px + 56, px + pw - 56);
+        const sxL = clamp(sx, px + 68, px + pw - 68);
+
+        roundRect(sxL - 62, sLabY - 22, 124, 30, 15, '#5E9472', null);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 17px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(senderLabel.slice(0, 6), sxL, sLabY - 1);
+
+        roundRect(mxL - 48, mLabY - 22, 96, 30, 15, '#D97A46', null);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('🐶 曼', mxL, mLabY - 1);
+
+        // Bottom Password Card
+        roundRect(66, 816, 618, 194, 22, '#FFFBF5', 'rgba(217, 122, 70, 0.22)');
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#BD5F2E';
+        ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('💛 给彼此的安全感密码', 92, 858);
+
+        ctx.fillStyle = '#4F3F37';
+        ctx.font = '20px "PingFang SC", "Microsoft YaHei", sans-serif';
+        wrapText(guide.secret, 92, 898, 566, 32, 3);
+
+        // Footer timestamp
+        const today = new Date();
+        const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#A89488';
+        ctx.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(`ECR-36 亲密关系依恋测评 · ${dateStr} · 愿曼一直被稳稳接住 🐾`, W / 2, 1054);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        $('posterPreviewImg').src = dataUrl;
+        $('posterModal').classList.add('open');
+
+        $('downloadPosterBtn').onclick = () => {
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = `致曼_双人依恋星图_${dateStr}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('卡片已开始下载 🖼️');
+        };
+      }
+
+      // ============================================================
+      // 14. Route Initialization
+      // ============================================================
+      function enterManWelcome(payload, key) {
+        state.mode = 'man';
+        state.senderName = payload.n || '铨';
+        state.introNote = payload.i || '曼，我先认真测完了一遍，把答案藏在终点信封里，等你做完一起拆开 🐾';
+        state.endNote = payload.m || '不管测出来是什么型，我都想慢慢了解你、稳稳接住你。';
+        state.senderAnswers = decodeAnswers(payload.a);
+        state.payloadKey = key || (payload.a || 'man').slice(0, 10);
+
+        $('brandText').textContent = '致 曼 · 小狗依恋信封';
+        $('manDogSlot').innerHTML = getHeroDogSVG('invite');
+        $('manWelcomeSub').textContent = `「${state.senderName}」已提前做完 36 题，答案藏在终点等你拆开`;
+        $('manIntroNoteText').textContent = state.introNote;
+        $('manIntroSign').textContent = `—— ${state.senderName}`;
+
+        // Check saved progress for Man
+        state.quizRole = 'man';
+        const saved = loadProgress();
+        if (saved) {
+          const doneCnt = saved.answers.filter(v => v !== null).length;
+          if (doneCnt > 0 && doneCnt < 36) {
+            $('resumeBanner').style.display = 'block';
+            $('resumeBanner').textContent = `🐶 欢迎回来，曼！小狗帮你在原地占好座啦，上次已经答到第 ${doneCnt} / 36 题，点下面直接接着填～`;
+            $('startManQuizBtn').textContent = `🐾 接着第 ${doneCnt + 1} 题继续`;
+            $('startManQuizBtn').onclick = () => startQuiz('man', saved);
+          } else {
+            $('resumeBanner').style.display = 'none';
+            $('startManQuizBtn').textContent = '🐾 牵起小狗，开始测试';
+            $('startManQuizBtn').onclick = () => startQuiz('man', null);
+          }
+        } else {
+          $('resumeBanner').style.display = 'none';
+          $('startManQuizBtn').textContent = '🐾 牵起小狗，开始测试';
+          $('startManQuizBtn').onclick = () => startQuiz('man', null);
+        }
+
+        $('topResetBtn').style.display = state.isPreview ? 'inline-block' : 'none';
+        if (state.isPreview) $('topResetBtn').textContent = '返回发起人页';
+        showView('view-man-welcome');
+      }
+
+      function initApp() {
+        $('setupDogSlot').innerHTML = getHeroDogSVG('invite');
+
+        // Bind global controls
+        $('startSenderQuizBtn').onclick = () => {
+          state.isPreview = false;
+          state.senderName = ($('senderNameInput').value || '').trim() || '铨';
+          state.introNote = ($('introNoteInput').value || '').trim();
+          state.endNote = ($('endNoteInput').value || '').trim();
+          state.payloadKey = 'sender_draft';
+          const saved = (() => { state.quizRole = 'sender'; return loadProgress(); })();
+          startQuiz('sender', saved);
+        };
+
+        $('previewManBtn').onclick = () => {
+          state.isPreview = true;
+          const demoAns = [2,3,6,3,2,3,2,3,3,4,2,3,2,3,6,3,2,3,6,3,3,6,2,3,5,3,6,3,6,3,6,3,6,2,5,2];
+          enterManWelcome({
+            n: ($('senderNameInput').value || '').trim() || '铨',
+            i: ($('introNoteInput').value || '').trim(),
+            m: ($('endNoteInput').value || '').trim(),
+            a: encodeAnswers(demoAns)
+          }, 'preview_demo');
+          showToast('当前为预览模式（使用示例答案）');
+        };
+
+        $('prevQBtn').onclick = () => {
+          if (state.currentIndex > 0) {
+            state.currentIndex--;
+            renderQuestion();
+          }
+        };
+
+        $('nextQBtn').onclick = () => {
+          if (state.currentAnswers[state.currentIndex] === null) return;
+          if (state.currentIndex < 35) {
+            state.currentIndex++;
+            renderQuestion();
+          } else {
+            finishQuiz();
+          }
+        };
+
+        // Runner dog tap easter egg
+        $('runnerDog').onclick = () => {
+          const pool = state.quizRole === 'man' ? DOG_BUBBLES_MAN : DOG_BUBBLES_SENDER;
+          const b = $('dogBubble');
+          b.textContent = pool[Math.floor(Math.random() * pool.length)];
+          b.classList.add('show');
+          const d = $('runnerDog');
+          d.classList.remove('hop');
+          void d.offsetWidth;
+          d.classList.add('hop');
+          clearTimeout(b._t);
+          b._t = setTimeout(() => b.classList.remove('show'), 2200);
+        };
+
+        $('milestoneContinueBtn').onclick = () => {
+          $('milestoneModal').classList.remove('open');
+          state.currentIndex++;
+          renderQuestion();
+        };
+
+        $('envelopeTrigger').onclick = () => {
+          $('envelopeTrigger').style.display = 'none';
+          $('pairRevealSection').style.display = 'block';
+          $('pairRevealSection').style.animation = 'fadeSlideUp 0.5s ease';
+          showToast('信封拆开啦！快看看你们的星图 🐾');
+        };
+
+        $('toggleAllCmpBtn').onclick = () => {
+          const list = $('allCompareList');
+          const opened = list.classList.toggle('open');
+          $('toggleAllArrow').textContent = opened ? '收起 ▴' : '展开 ▾';
+        };
+
+        $('closePosterBtn').onclick = () => $('posterModal').classList.remove('open');
+        $('posterModal').onclick = (e) => {
+          if (e.target === $('posterModal')) $('posterModal').classList.remove('open');
+        };
+
+        $('topResetBtn').onclick = () => {
+          if (state.isPreview) {
+            state.isPreview = false;
+            $('topResetBtn').style.display = 'none';
+            $('topResetBtn').textContent = '重新开始';
+            showView('view-setup');
+            return;
+          }
+          if (confirm('要重新开始当前测试吗？')) {
+            clearProgress();
+            if (state.mode === 'man') {
+              enterManWelcome({
+                n: state.senderName,
+                i: state.introNote,
+                m: state.endNote,
+                a: encodeAnswers(state.senderAnswers)
+              }, state.payloadKey);
+            } else {
+              $('topResetBtn').style.display = 'none';
+              showView('view-setup');
+            }
+          }
+        };
+
+        // Parse URL parameters (?r= return view, ?d= Man invite view)
+        const params = new URLSearchParams(window.location.search);
+        const rToken = params.get('r');
+        const dToken = params.get('d');
+
+        if (rToken) {
+          const payload = decodePayload(rToken);
+          const sAns = payload && decodeAnswers(payload.a);
+          const mAns = payload && decodeAnswers(payload.b);
+          if (sAns && mAns) {
+            state.mode = 'review';
+            state.senderName = payload.n || '铨';
+            state.introNote = payload.i || '';
+            state.endNote = payload.m || '';
+            state.senderAnswers = sAns;
+            state.manAnswers = mAns;
+            $('brandText').textContent = '致 曼 · 双人依恋纪念报告';
+            renderFinalResults(true);
+            showView('view-final-result');
+            return;
+          }
+        }
+
+        if (dToken) {
+          const payload = decodePayload(dToken);
+          const sAns = payload && decodeAnswers(payload.a);
+          if (sAns) {
+            enterManWelcome(payload, dToken.slice(0, 12));
+            return;
+          }
+        }
+
+        // Default: Initiator setup mode
+        showView('view-setup');
+      }
+
+      // ============================================================
+      // 15. Background Music Controller (Adele's Dream)
+      // Moderate initial volume (0.32) with soft fade-in, WeChat & first-tap
+      // autoplay support, and strict respect for manual mute.
+      // ============================================================
+      function initBGM() {
+        const audio = $('bgmAudio');
+        const btn = $('bgmToggleBtn');
+        const label = $('bgmLabel');
+        if (!audio || !btn) return;
+
+        const TARGET_VOL = 0.32;
+        let userMuted = false;
+        let audioReady = true;
+        let fadeTimer = null;
+
+        audio.volume = 0;
+
+        function updateUI(isPlaying) {
+          btn.classList.toggle('playing', isPlaying);
+          if (!audioReady) {
+            label.textContent = '待放音源';
+          } else if (isPlaying) {
+            label.textContent = "Adele's Dream";
+          } else {
+            label.textContent = userMuted ? '音乐已关' : '点击播放';
+          }
+        }
+
+        function fadeTo(target, durationMs, onDone) {
+          clearInterval(fadeTimer);
+          const steps = 16;
+          const stepMs = Math.max(20, Math.floor(durationMs / steps));
+          const start = audio.volume;
+          const delta = (target - start) / steps;
+          let cur = 0;
+          fadeTimer = setInterval(() => {
+            cur++;
+            const next = Math.max(0, Math.min(1, start + delta * cur));
+            audio.volume = next;
+            if (cur >= steps) {
+              clearInterval(fadeTimer);
+              audio.volume = target;
+              if (onDone) onDone();
+            }
+          }, stepMs);
+        }
+
+        function tryPlay(isAuto) {
+          if (!audioReady) return;
+          if (isAuto && userMuted) return;
+          if (!audio.paused) {
+            updateUI(true);
+            return;
+          }
+          audio.volume = 0.02;
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              updateUI(true);
+              fadeTo(TARGET_VOL, 1200);
+            }).catch(() => {
+              // Blocked by browser autoplay policy until first interaction
+              updateUI(false);
+            });
+          } else {
+            updateUI(true);
+            fadeTo(TARGET_VOL, 1200);
+          }
+        }
+
+        // Detect missing local audio file gracefully
+        const sources = audio.querySelectorAll('source');
+        let failedCount = 0;
+        sources.forEach((src) => {
+          src.addEventListener('error', () => {
+            failedCount++;
+            if (failedCount >= sources.length) {
+              audioReady = false;
+              updateUI(false);
+              const hint = $('bgmMissingHint');
+              if (hint) hint.style.display = 'block';
+            }
+          });
+        });
+
+        audio.addEventListener('canplay', () => {
+          audioReady = true;
+          const hint = $('bgmMissingHint');
+          if (hint) hint.style.display = 'none';
+          if (!userMuted && audio.paused) tryPlay(true);
+        });
+
+        // Manual toggle button
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          if (!audioReady) {
+            showToast('请把 adeles-dream.mp3 放到同目录即可播放 🎵');
+            return;
+          }
+          if (!audio.paused) {
+            userMuted = true;
+            fadeTo(0, 320, () => {
+              audio.pause();
+              updateUI(false);
+            });
+            showToast('已关闭背景音乐 🔇');
+          } else {
+            userMuted = false;
+            tryPlay(false);
+            showToast("正在播放 Adele's Dream 🎵");
+          }
+        };
+
+        // 1) Immediate autoplay attempt
+        tryPlay(true);
+
+        // 2) WeChat built-in browser autoplay hook
+        document.addEventListener('WeixinJSBridgeReady', () => tryPlay(true), false);
+
+        // 3) Seamless first user gesture unlock (unless user manually muted)
+        const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+        function onFirstGesture(e) {
+          if (e && btn.contains(e.target)) return;
+          if (!userMuted && audio.paused && audioReady) {
+            tryPlay(true);
+          }
+          if (!audio.paused || userMuted || !audioReady) {
+            unlockEvents.forEach(ev => document.removeEventListener(ev, onFirstGesture, true));
+          }
+        }
+        unlockEvents.forEach(ev => document.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
+
+        updateUI(false);
+      }
+
+      initApp();
+      initBGM();
+    })();
+  </script>
+</body>
+</html>
