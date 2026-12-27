@@ -132,6 +132,18 @@
       color: var(--primary-deep);
     }
 
+    .bgm-pill.waiting {
+      background: #FFF8EE;
+      border-color: rgba(217, 122, 70, 0.45);
+      color: var(--primary-deep);
+      animation: bgmBreath 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bgmBreath {
+      0%, 100% { box-shadow: 0 2px 8px rgba(217, 122, 70, 0.12); }
+      50% { box-shadow: 0 2px 14px rgba(217, 122, 70, 0.34); }
+    }
+
     .bgm-pill:hover {
       border-color: var(--primary);
     }
@@ -1213,13 +1225,8 @@
       </div>
     </header>
 
-    <!-- Background Music: Adele's Dream (place adeles-dream.mp3 in same folder) -->
-    <audio id="bgmAudio" loop preload="auto" playsinline webkit-playsinline>
-      <source src="./adeles-dream.mp3" type="audio/mpeg" />
-      <source src="./adeles-dream.m4a" type="audio/mp4" />
-      <source src="./Adele's Dream.mp3" type="audio/mpeg" />
-      <source src="./bgm.mp3" type="audio/mpeg" />
-    </audio>
+    <!-- Background Music: Adele's Dream -->
+    <audio id="bgmAudio" src="./adeles-dream.mp3" autoplay loop preload="auto" playsinline webkit-playsinline></audio>
 
     <!-- VIEW 1: 发起人配置页（你先做一遍） -->
     <section id="view-setup" class="view">
@@ -2854,8 +2861,8 @@
 
       // ============================================================
       // 15. Background Music Controller (Adele's Dream)
-      // Moderate initial volume (0.32) with soft fade-in, WeChat & first-tap
-      // autoplay support, and strict respect for manual mute.
+      // Moderate initial volume (0.35), instant soft fade-in, WeChat
+      // WeixinJSBridgeReady autoplay + reliable first-gesture unlock.
       // ============================================================
       function initBGM() {
         const audio = $('bgmAudio');
@@ -2863,27 +2870,29 @@
         const label = $('bgmLabel');
         if (!audio || !btn) return;
 
-        const TARGET_VOL = 0.32;
+        const TARGET_VOL = 0.35;
         let userMuted = false;
         let audioReady = true;
         let fadeTimer = null;
+        let gestureRemoved = false;
 
-        audio.volume = 0;
+        try { audio.volume = TARGET_VOL; } catch (e) {}
 
         function updateUI(isPlaying) {
           btn.classList.toggle('playing', isPlaying);
+          btn.classList.toggle('waiting', !isPlaying && audioReady && !userMuted);
           if (!audioReady) {
             label.textContent = '待放音源';
           } else if (isPlaying) {
             label.textContent = "Adele's Dream";
           } else {
-            label.textContent = userMuted ? '音乐已关' : '点击播放';
+            label.textContent = userMuted ? '音乐已关' : '点任意处播放';
           }
         }
 
         function fadeTo(target, durationMs, onDone) {
           clearInterval(fadeTimer);
-          const steps = 16;
+          const steps = 12;
           const stepMs = Math.max(20, Math.floor(durationMs / steps));
           const start = audio.volume;
           const delta = (target - start) / steps;
@@ -2891,13 +2900,20 @@
           fadeTimer = setInterval(() => {
             cur++;
             const next = Math.max(0, Math.min(1, start + delta * cur));
-            audio.volume = next;
+            try { audio.volume = next; } catch (e) {}
             if (cur >= steps) {
               clearInterval(fadeTimer);
-              audio.volume = target;
+              try { audio.volume = target; } catch (e) {}
               if (onDone) onDone();
             }
           }, stepMs);
+        }
+
+        const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+        function detachUnlock() {
+          if (gestureRemoved) return;
+          gestureRemoved = true;
+          unlockEvents.forEach(ev => document.removeEventListener(ev, onFirstGesture, true));
         }
 
         function tryPlay(isAuto) {
@@ -2905,37 +2921,37 @@
           if (isAuto && userMuted) return;
           if (!audio.paused) {
             updateUI(true);
+            detachUnlock();
             return;
           }
-          audio.volume = 0.02;
+          try { audio.volume = 0.14; } catch (e) {}
           const p = audio.play();
           if (p && typeof p.then === 'function') {
             p.then(() => {
               updateUI(true);
-              fadeTo(TARGET_VOL, 1200);
+              detachUnlock();
+              fadeTo(TARGET_VOL, 500);
             }).catch(() => {
-              // Blocked by browser autoplay policy until first interaction
               updateUI(false);
             });
           } else {
             updateUI(true);
-            fadeTo(TARGET_VOL, 1200);
+            detachUnlock();
+            fadeTo(TARGET_VOL, 500);
           }
         }
 
-        // Detect missing local audio file gracefully
-        const sources = audio.querySelectorAll('source');
-        let failedCount = 0;
-        sources.forEach((src) => {
-          src.addEventListener('error', () => {
-            failedCount++;
-            if (failedCount >= sources.length) {
-              audioReady = false;
-              updateUI(false);
-              const hint = $('bgmMissingHint');
-              if (hint) hint.style.display = 'block';
-            }
-          });
+        audio.addEventListener('error', () => {
+          audioReady = false;
+          updateUI(false);
+          const hint = $('bgmMissingHint');
+          if (hint) hint.style.display = 'block';
+        });
+
+        audio.addEventListener('playing', () => {
+          audioReady = true;
+          updateUI(true);
+          detachUnlock();
         });
 
         audio.addEventListener('canplay', () => {
@@ -2949,12 +2965,13 @@
         btn.onclick = (e) => {
           e.stopPropagation();
           if (!audioReady) {
-            showToast('请把 adeles-dream.mp3 放到同目录即可播放 🎵');
+            showToast('未检测到 adeles-dream.mp3 音频文件 🎵');
             return;
           }
           if (!audio.paused) {
             userMuted = true;
-            fadeTo(0, 320, () => {
+            detachUnlock();
+            fadeTo(0, 280, () => {
               audio.pause();
               updateUI(false);
             });
@@ -2966,26 +2983,27 @@
           }
         };
 
-        // 1) Immediate autoplay attempt
+        // 1) Immediate autoplay attempts (works in WeChat / permissive browsers)
         tryPlay(true);
+        window.addEventListener('load', () => tryPlay(true), { once: true });
+        window.addEventListener('pageshow', () => tryPlay(true));
 
         // 2) WeChat built-in browser autoplay hook
         document.addEventListener('WeixinJSBridgeReady', () => tryPlay(true), false);
+        if (typeof window.WeixinJSBridge !== 'undefined') {
+          try { window.WeixinJSBridge.invoke('getNetworkType', {}, () => tryPlay(true)); } catch (e) {}
+        }
 
-        // 3) Seamless first user gesture unlock (unless user manually muted)
-        const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+        // 3) Guaranteed unlock on first user interaction anywhere on the page
         function onFirstGesture(e) {
           if (e && btn.contains(e.target)) return;
           if (!userMuted && audio.paused && audioReady) {
             tryPlay(true);
           }
-          if (!audio.paused || userMuted || !audioReady) {
-            unlockEvents.forEach(ev => document.removeEventListener(ev, onFirstGesture, true));
-          }
         }
         unlockEvents.forEach(ev => document.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
 
-        updateUI(false);
+        updateUI(!audio.paused);
       }
 
       initApp();
